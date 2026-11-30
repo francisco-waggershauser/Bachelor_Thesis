@@ -99,20 +99,23 @@ from $100\%$ to $0\%$. Over the whole design, the EFX rate is $0\%$ in all $180$
 agreement and a remainder, at every level of dispersion. This, too, holds in general.
 
 \begin{proposition}\label{prop:full-agreement}
-Suppose that $\rho=1$ and $q\geq1$. Then, at every level of dispersion $\theta$ and for every
-number of agents $n$, Round Robin is almost surely not EFX.
+Suppose that all agents have the same values, that no two goods have the same value and that
+$q\geq1$. Then the Round Robin allocation is not EFX.
 \end{proposition}
 
 \begin{proof}
-With $\rho=1$, all agents have the same values $v(g)=\exp(\theta W_g)$, and with probability one
-no two goods have the same value. Number the goods by rank, from the most valuable good $1$ to the
-least valuable good $m$. Since every agent takes the most valuable remaining good, the goods are
-picked in the order of their ranks. Agent $1$ therefore receives the goods $1,n+1,\dots,rn+1$, which are $r+1$ goods because $q\geq1$. Agent $n$ picks last in every
-round and receives the goods $n,2n,\dots,rn$. The least valuable good in $A_1$ is $rn+1$.
-Removing it leaves the goods $kn+1$ for $k=0,\dots,r-1$, and each of them ranks above the good
-$(k+1)n$ of agent $n$. Hence $v(A_1\setminus\{rn+1\})>v(A_n)$, and agent $n$ violates EFX towards
-agent $1$.
+We compare the agent who picks first with the agent who picks last. Since all agents rank the
+goods in the same order, the first agent takes a better good than the last agent in every round.
+Because $q\geq1$, the first agent also receives an extra good in the last, incomplete round. This
+is the first agent's worst good, since they picked it last. Removing it leaves the first agent
+with $r$ goods, and each of them is better than the good the last agent received in the same
+round. The last agent therefore still envies the first agent after the first agent's worst good
+is removed, which violates EFX.
 \end{proof}
+
+With $\rho=1$, all agents have the same values, and two goods have the same value with
+probability zero. In our model, Round Robin therefore never achieves EFX under full agreement
+with a remainder, at every level of dispersion and for every number of agents.
 
 An EFX allocation nevertheless exists in all these instances, because identical valuations always
 admit one \parencite[Thm.~4.2]{plaut2020}. It is Round Robin that fails, not the problem.
