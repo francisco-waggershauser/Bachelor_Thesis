@@ -40,13 +40,16 @@ the cell that is identical in everything except that the goods divide evenly. Ou
 $600$ such pairs, $100$ at each level of dispersion.\footnote{Pairs exist only with two or three
 goods per agent. With one good per agent, the twin without a remainder is missing, and with four
 goods per agent, the twin with a remainder is missing, because our design ends at $m=4n$.} For
-each pair, we only ask whether Round Robin achieves EFX more often without the remainder.
+each pair, we ask whether Round Robin achieves EFX more often without the remainder.
 
 At $\theta=0.1$, $0.25$ and $0.5$, this is the case in all $100$ pairs. At $\theta=0.75$, it is
 the case in $88$ pairs, at $\theta=1$ in $55$ and at $\theta=1.5$ in only $24$. The pattern of the
 reference cell therefore holds in general: when values are similar, a remainder always lowers the
-EFX rate, and when values are very unequal, it does so in only about a quarter of the pairs. In a
-world with more agreement, the remainder matters more. Without a remainder, the EFX rate is higher
+EFX rate, and when values are very unequal, it does so in only about a quarter of the pairs. 
+
+In a world with more agreement, the remainder matters even more. Sorted by the five levels of agreement instead, the same 600 pairs give 120 pairs per level.
+
+Without a remainder, the EFX rate is higher
 in $78$ of the $120$ pairs at $\rho=0$ and already in $106$ at $\rho=0.75$.
 
 Two edges behave in an extreme way: very similar values without a remainder, and full agreement
@@ -72,7 +75,7 @@ $\theta\to0$, every value $v_i(g)=\exp(\theta Z_{ig})$ tends to one, so for ever
 \]
 Hence there is a $\theta_0>0$, which depends on the instance, such that the allocation is EFX for
 all $\theta<\theta_0$. The probability of EFX is the expectation of this indicator, which tends to
-one by dominated convergence.
+one by convergence.
 \end{proof}
 
 The proof uses only that all bundles have the same size, so the limit holds for every allocation
