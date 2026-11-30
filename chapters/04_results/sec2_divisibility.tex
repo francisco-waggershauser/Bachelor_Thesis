@@ -35,22 +35,22 @@ $41.2\%$ with one record left over. At $\theta=0.1$, it falls from $100\%$ to $4
 single extra record makes Round Robin fail EFX in about half of the instances. On all three lines,
 the EFX rate at $q=3$ lies above the rates at $q=1$ and $q=2$.
 
-To see whether this dependence on dispersion $\theta$ holds beyond the reference cell, we compare pairs of
-cells that differ only in whether one good is left over. The two cells of a pair have $m=rn$ and
-$m=rn+1$ goods and the same number of agents $n$, number of goods per agent $r$, agreement $\rho$
-and dispersion $\theta$. Our design contains such pairs for $r=2$ and $r=3$, because it ends at
-$m=4n$ goods. This gives $240$ pairs, $40$ at each of the six levels of dispersion ($4$ numbers of
-agents, $2$ numbers of goods per agent and $5$ levels of agreement). From $\theta=0.1$ to
-$\theta=0.75$, the EFX rate without a remainder is higher in all $40$ pairs. At $\theta=1$, it is
-higher in $30$ pairs, and at $\theta=1.5$ in only $13$. The more similar the values, the more
-reliably a remainder lowers the EFX rate. When values are very unequal, a remainder lowers it in
-only a third of the pairs. \textcolor{red}{In a world with more agreement, the remainder matters more: the EFX
-rate without a remainder is higher in $36$ of the $48$ pairs at $\rho=0$, 
-and in $45$ pairs as agreement grows to $\rho=1$. In the remaining $3$ pairs at $\rho=1$, both cells
-have an EFX rate of $0\%$.}
+Does this hold beyond the reference cell? We place every cell with a remainder next to its twin,
+the cell that is identical in everything except that the goods divide evenly. Our design contains
+$600$ such pairs, $100$ at each level of dispersion.\footnote{Pairs exist only with two or three
+goods per agent. With one good per agent, the twin without a remainder is missing, and with four
+goods per agent, the twin with a remainder is missing, because our design ends at $m=4n$.} For
+each pair, we only ask whether Round Robin achieves EFX more often without the remainder.
 
-Two groups of these pairs are special cases, which we now turn to: the $40$ pairs at the smallest
-dispersion and the $48$ pairs under full agreement.
+At $\theta=0.1$, $0.25$ and $0.5$, this is the case in all $100$ pairs. At $\theta=0.75$, it is
+the case in $88$ pairs, at $\theta=1$ in $55$ and at $\theta=1.5$ in only $24$. The pattern of the
+reference cell therefore holds in general: when values are similar, a remainder always lowers the
+EFX rate, and when values are very unequal, it does so in only about a quarter of the pairs. In a
+world with more agreement, the remainder matters more. Without a remainder, the EFX rate is higher
+in $78$ of the $120$ pairs at $\rho=0$ and already in $106$ at $\rho=0.75$.
+
+Two edges behave in an extreme way: very similar values without a remainder, and full agreement
+with a remainder. For both, there is a proof.
 
 At the smallest dispersion, divisibility decides whether Round Robin achieves EFX. With
 $\theta=0.1$, the EFX rate is exactly $100\%$ in all $60$ cells of our design without a
