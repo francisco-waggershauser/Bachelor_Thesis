@@ -4,7 +4,7 @@
 %% values are very unequal, which is why the main figure shows three levels of dispersion. With
 %% identical valuations and q > 0, round robin is never EFX (proven).
 
-\textcolor{red}{In the reference cell}, the father leaves twelve records to his four children, and every child
+In the reference cell, the father leaves twelve records to his four children, and every child
 receives three. Suppose he leaves a thirteenth record. Round Robin then starts a fourth round that
 ends after the first pick, so the child who picks first receives four records and the other three
 children receive three. Does this one extra record change how often the allocation is EFX? We keep
@@ -35,22 +35,15 @@ $41.2\%$ with one record left over. At $\theta=0.1$, it falls from $100\%$ to $4
 single extra record makes Round Robin fail EFX in about half of the instances. On all three lines,
 the EFX rate at $q=3$ lies above the rates at $q=1$ and $q=2$.
 
-Does this hold beyond the reference cell? We place every cell with a remainder next to its twin,
-the cell that is identical in everything except that the goods divide evenly. Our design contains
-$600$ such pairs, $100$ at each level of dispersion.\footnote{Pairs exist only with two or three
-goods per agent. With one good per agent, the twin without a remainder is missing, and with four
-goods per agent, the twin with a remainder is missing, because our design ends at $m=4n$.} For
-each pair, we ask whether Round Robin achieves EFX more often without the remainder.
-
-At $\theta=0.1$, $0.25$ and $0.5$, this is the case in all $100$ pairs. At $\theta=0.75$, it is
-the case in $88$ pairs, at $\theta=1$ in $55$ and at $\theta=1.5$ in only $24$. The pattern of the
-reference cell therefore holds in general: when values are similar, a remainder always lowers the
-EFX rate, and when values are very unequal, it does so in only about a quarter of the pairs. 
-
-In a world with more agreement, the remainder matters even more. Sorted by the five levels of agreement instead, the same 600 pairs give 120 pairs per level.
-
-Without a remainder, the EFX rate is higher
-in $78$ of the $120$ pairs at $\rho=0$ and already in $106$ at $\rho=0.75$.
+Does this hold beyond the reference cell? We pair every cell that has a remainder with its twin
+that is identical in everything except that the goods divide evenly, at the same number of full
+rounds $r$. At $\theta=0.1$, $0.25$ and $0.5$, the twin without a remainder has the higher EFX
+rate in all $100$ pairs at each level. At $\theta=0.75$ this holds in $88$ pairs, at $\theta=1$
+in $55$ and at $\theta=1.5$ in only $24$ (Tables~\ref{tab:full-gini} and~\ref{tab:full-spearman}).
+When values are similar, a remainder always lowers the EFX rate; when values are very unequal, it
+does so in only about a quarter of the pairs. The pairs share their random numbers
+(Section~\ref{sec:design}), so the count describes one pattern rather than independent
+confirmations.
 
 Two edges behave in an extreme way: very similar values without a remainder, and full agreement
 with a remainder. For both, there is a proof.
@@ -131,6 +124,13 @@ same way whether Round Robin achieves EFX, but only when values are similar or a
 
 \subsection{Severity of Failures}\label{sec:divisibility-severity}
 
+The EFX rate counts how often Round Robin fails, but not by how much. Figure~\ref{fig:divisibility-survival}
+therefore shows, for every remainder $q$, the share of instances whose allocation is at least
+$\alpha$-EFX, that is, for which $\astar\geq\alpha$. Each curve ends at $\alpha=1$ in the EFX
+rate of Figure~\ref{fig:divisibility}. The earlier a curve drops below $1$ and the lower it runs,
+the more severe are the failures. The filled point on each curve marks the $5\%$ quantile and the
+open point the median of $\astar$ among the instances that are not EFX.
+
 \begin{figure}[H]
   \centering
   \includegraphics{fig44_divisibility_survival.pdf}
@@ -142,3 +142,15 @@ same way whether Round Robin achieves EFX, but only when values are similar or a
   \label{fig:divisibility-survival}
 \end{figure}
 
+At $\theta=1$, the four curves lie close together and rise slightly with the remainder. The
+median of $\astar$ among the instances that are not EFX is $0.60$, $0.63$, $0.65$ and $0.67$ for
+$q=0$ to $3$, and the conditional $5\%$ quantile is $0.23$, $0.25$, $0.26$ and $0.28$. A missing
+good to divide evenly therefore does not make failures more severe at the reference dispersion.
+At $\theta=0.1$, by contrast, failures without divisibility are frequent but narrow: between
+$40\%$ and $53\%$ of the instances fail for $q=1$ to $3$, yet the median of the failures lies
+between $0.97$ and $0.98$ and the conditional $5\%$ quantile between $0.92$ and $0.93$, so even
+the worst failures miss EFX by less than ten percent.
+
+When the goods are worth roughly the same, Round Robin should therefore be used with a number of
+goods that can be divided evenly among the people, and under full agreement it should never be
+used without this divisibility. When values differ greatly, divisibility no longer matters.

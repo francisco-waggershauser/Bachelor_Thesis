@@ -59,11 +59,13 @@ this thesis.
 \end{table}
 
 Agreement and dispersion are parameters of our model, and a real family cannot read them off its
-records. \textbf{However, it is a quantitative way showcase broad scenarios. A family can relatively determine if the children have rather high agreement or not and whether the value of the goods are similar or spread.} Additionally, to describe a level outside the model, it can be expressed by a familiar statistic:
-agreement by the Spearman rank correlation between the values of two agents, which is almost
-exactly $\rho$, and dispersion by the Gini coefficient of the values of a single agent, which is
-$0.52$ at $\theta=1$ (Lemma~\ref{lem:scales} and Table~\ref{tab:scales}). Throughout this thesis,
-we work with $\rho$ and $\theta$.
+records. They nonetheless offer a quantitative way to describe broad scenarios: a family can
+judge whether the children agree rather strongly or rather little, and whether the values of the
+goods are similar or spread. To describe a level outside the model, it can also be expressed by a
+familiar statistic: agreement by the Spearman rank correlation between the values of two agents,
+which is almost exactly $\rho$, and dispersion by the Gini coefficient of the values of a single
+agent, which is $0.52$ at $\theta=1$ (Lemma~\ref{lem:scales} and Table~\ref{tab:scales}).
+Throughout this thesis, we work with $\rho$ and $\theta$.
 
 Both parameters describe the distribution from which values are drawn, not a single instance. The
 rankings of two children drawn at $\rho=0.5$ can agree much more or much less than $\rho$ suggests.
@@ -114,8 +116,9 @@ $\theta$ is. Hence every pick, and with it the whole allocation, is the same for
 
 Dispersion therefore changes how a fixed allocation is evaluated, never the allocation itself.
 Since the agents are exchangeable in our model, letting agent $1$ pick first is no restriction.
-\textcolor{red}{In Chapter~\ref{ch:random}, other mechanisms take the place of Round Robin in this
-step, and all other steps stay the same. Hier lieber sagen in unserer Simulation ist es möglich in diesem schritt Round Robin durch einen anderen Verteilungsalgortihmus auszutauschen - in Kapitl auf diesen satz aufbauen. In Schritt drei unseres Modells können wir auch andere Mechanismen verwenden auf die gleichen zahlen, das haben wir gemachtund mit RR verglichen}
+In step~3 of our simulation, Round Robin can be replaced by another allocation mechanism on the
+same drawn values. Chapter~\ref{ch:random} does exactly that and compares the resulting
+allocations with Round Robin.
 
 \paragraph{Step 4: Evaluate.}
 This step answers the second question, whether the result is fair. For every pair of agents, we
@@ -206,9 +209,9 @@ compare cells by $m$ alone and make five comparisons:
 Instance $k$ uses the same random numbers $\Wg$ and $\etaig$ at every level of agreement and
 dispersion and for every mechanism. When results for two levels or two mechanisms differ, the difference
 therefore comes from the condition and not from different draws. Cells with different numbers of agents or goods
-share only part of these numbers. \textcolor{red}{The other side is that cells are not independent of each other.
+share only part of these numbers. The other side is that cells are not independent of each other.
 When we count in how many cells a pattern holds, the count describes our data and is not a series
-of independent confirmations.} Over dispersion, the pairing is even exact: by
+of independent confirmations. Over dispersion, the pairing is even exact: by
 Lemma~\ref{lem:thetainv}, every instance keeps its allocation, and only its evaluation changes.
 
 An earlier, smaller run with $R=2{,}000$ served only to set up the design. All numbers in this

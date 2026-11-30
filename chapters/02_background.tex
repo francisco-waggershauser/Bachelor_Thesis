@@ -57,12 +57,10 @@ agents $q+1,\dots,n$.
 
 \begin{example}\label{ex:records}
 In the example of the introduction, the four children are the agents and the records are the
-goods. Suppose the collection contains fourteen records. Then \textcolor{red}{$n=4$, $m=14$, $r=3$ and $q=2$}. The
+goods. Suppose the collection contains fourteen records. Then $n=4$, $m=14$, $r=3$ and $q=2$. The
 children choose in the order $1,2,3,4;\ 1,2,3,4;\ 1,2,3,4;\ 1,2$, so the first two children
 receive four records each and the other two receive three records each.
 \end{example}
-
-\textcolor{red}{
 
 \paragraph{Terminology.}
 The introduction uses everyday words, the following chapters use the terms of fair division. We
@@ -82,7 +80,6 @@ relate them as follows.
   \item \textbf{Instances and situations.} An instance consists of the agents, the goods and their
   valuations. The introduction calls it a situation.
 \end{itemize}
-}
 
 \section{Fairness Notions}\label{sec:notions}
 %% FUNCTION: Makes the second question of the introduction precise (when is an allocation fair?):
@@ -110,7 +107,7 @@ The idea goes back to \textcite{lipton2004}, who bound the envy between two agen
 a single good. Removing the good that $i$ values most lowers $v_i(A_j)$ the most, so EF1 is
 equivalent to
 \[
-  v_i(A_i)\;\geq\; v_i(A_j)-\textcolor{red}{\max_{g\in A_j} v_i(g)}.
+  v_i(A_i)\;\geq\; v_i(A_j)-\max_{g\in A_j} v_i(g).
 \]
 Agent $i$ may still envy agent $j$, but the envy disappears once the good in $A_j$ that $i$ values
 most is removed. An EF1 allocation always exists: Round Robin returns one for every instance
@@ -144,7 +141,9 @@ $g_3$, so $A_1=\{g_1,g_3\}$ and $A_2=\{g_2\}$. Child~2 values their own bundle a
 of child~1 at $11$, so child~2 envies child~1. The allocation is EF1: without $g_1$, the bundle of child~1 is worth $3$ to child~2. However, it is not EFX:
 without $g_3$, it is still worth $8$. A fairer allocation
 exists. If child~1 receives only $g_1$ and child~2 receives $g_2$ and $g_3$, child~1 values the
-bundles at $10$ and $9$, child~2 at $9$ and $8$, and nobody envies anybody. \textcolor{red}{Therefore an EF free allocation exists. because of the implication this allocation is also EFX, but Round Robin did not found it. } 
+bundles at $10$ and $9$, child~2 at $9$ and $8$, and nobody envies anybody. An envy-free
+allocation therefore exists. By the implication above, this allocation is also EFX, but Round
+Robin did not find it.
 \end{example}
 
 Since the existence of EFX allocations is open in general (Section~\ref{sec:existence}), a second line of research relaxes EFX by
@@ -296,5 +295,3 @@ failure of Round Robin and not of the allocation itself.
 For approximate EFX, allocations that are $0.618$-EFX are known to exist and can be computed
 efficiently \parencite[Thm.~4.4]{amanatidis2020multiple}, but such algorithms are not meant to be
 carried out by hand, which is the setting that motivates this thesis.
-
-%einfach sagen dass es mit dem Separman und Gini zusammen hängt und dadsurch messbar ist und nicht in den Ergebnissen

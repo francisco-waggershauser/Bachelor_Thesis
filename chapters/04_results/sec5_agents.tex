@@ -3,7 +3,22 @@
 %% becomes rarer as more agents take part, and that failures become deeper with agreement but not
 %% without it. There is no special case with a proof. Bridge to Chapter 5.
 
+The number of agents is the number of people who share. Two siblings who divide six items and five
+siblings who divide fifteen items both pick three times each, but the five have many more pairs
+among them who might envy each other. Because $n$, $m$, $r$ and $q$ are linked
+(Section~\ref{sec:design}), we compare different numbers of agents only at the same number of
+goods per agent: we keep $r=3$ and $q=0$ and vary $n$ from $2$ to $5$, which means $m=6$, $9$,
+$12$ and $15$ goods. Agreement and dispersion stay at the reference levels, $\rho=0.5$ and
+$\theta=1$.
+
 \subsection{EFX Rate}\label{sec:agents-rate}
+
+As Figure~\ref{fig:agents} shows, Round Robin achieves EFX less often when more agents share, even
+though every agent receives the same number of goods. With two agents, the EFX rate is $68.7\%$,
+with $6{,}256$ failures among $R=20{,}000$ instances. It falls to $45.9\%$ with three agents,
+$29.3\%$ with four and $18.8\%$ with five, where $16{,}231$ instances fail. Each additional agent
+costs about a third of the remaining EFX rate. A natural reading is that the number of pairs who
+might envy each other grows quickly, from one pair with two agents to ten pairs with five.
 
 \begin{figure}[H]
   \centering
@@ -14,7 +29,29 @@
   \label{fig:agents}
 \end{figure}
 
+Outside the two boundary regimes of Section~\ref{sec:divisibility}, where the EFX rate is pinned
+at $100\%$ for $q=0$ and $\theta=0.1$ or at $0\%$ for $\rho=1$ and $q>0$, the EFX rate falls with
+$n$ across virtually the entire design. Of the $147$ non-pinned courses that can be followed over
+$n=2$ to $5$ at a fixed remainder and a fixed number of goods per agent, the EFX rate falls
+strictly at every step in $140$ (Tables~\ref{tab:full-gini} and~\ref{tab:full-spearman}). Only at
+$\rho=0$, $q=1$, $r=3$ and $\theta\leq0.25$ does it stay flat, around $90\%$ for every $n$; the
+other five exceptions either reach zero after $n=2$ under full agreement or stay flat just below
+one. The decline also steepens with agreement. With $q=0$, $r=3$ and $\theta=1$, the EFX rate
+falls from $88.5\%$ to $69.0\%$ between two and five agents under independent rankings, but from
+$50.6\%$ to $4.7\%$ at $\rho=0.75$.
+
 \subsection{Severity of Failures}\label{sec:agents-severity}
+
+Figure~\ref{fig:agents-survival} shows the survival curves for two to five agents. A curve for
+more agents never lies noticeably above a curve for fewer agents. The curves fan out downward as
+$n$ grows. Among the instances that fail, the picture is split. In the reference world
+($\rho=0.5$), the conditional $5\%$ quantile stays flat at $0.23$ for every number of agents, while
+the median of $\astar$ among the instances that are not EFX falls from $0.66$ with two agents to
+$0.64$, $0.60$ and $0.58$. Whether this happens depends on agreement. Under independent rankings
+at the same dispersion, the median of the failures does not fall but stays between $0.72$ and
+$0.74$. At $\rho=0.75$, the median falls from $0.64$ to $0.50$. In our data, more agents therefore
+make failures more frequent everywhere, and in a world with agreement they also make them deeper.
+The conditional $5\%$ quantile alone would have hidden the second part.
 
 \begin{figure}[H]
   \centering
@@ -26,3 +63,7 @@
   \label{fig:agents-survival}
 \end{figure}
 
+The more people take part, the less Round Robin can be relied on for EFX, even when everyone picks
+equally often, and in a world where people agree, failures also become deeper. So far we have
+judged Round Robin on its own; the next chapter compares it with what people would do without any
+procedure.

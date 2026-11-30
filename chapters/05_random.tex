@@ -23,7 +23,7 @@ same instances as Round Robin, so every comparison between the two is paired.
 As Figure~\ref{fig:random-agreement} shows, we measure that Round Robin is far ahead in the reference cell. The
 balanced random allocation achieves EFX in only $0.007$ of the instances without agreement and
 in $0.002$ to $0.005$ at the other levels. Round Robin achieves $0.741$ without agreement and
-$0.293$ at Spearman $0.48$. Only under full agreement does the order reverse, at a very low level:
+$0.293$ at $\rho=0.5$. Only under full agreement does the order reverse, at a very low level:
 Round Robin reaches $0.0003$, the random allocation $0.0019$. When random allocations fail, they
 also fail by more: their conditional $5\%$ quantile lies around $0.10$ at every level of
 agreement, against $0.18$ to $0.32$ for Round Robin.
@@ -37,31 +37,30 @@ agreement, against $0.18$ to $0.32$ for Round Robin.
   \label{fig:random-agreement}
 \end{figure}
 
-The comparison over all cells confirms the picture below strong agreement. Up to Spearman $0.48$
-($\rho=0.5$), Round Robin is behind the random allocation in none of the $756$ cells; the median
-difference in the EFX rate is $0.60$ without agreement, $0.42$ at Spearman $0.24$ and $0.22$ at
-Spearman $0.48$. At Spearman $0.73$ ($\rho=0.75$), Round Robin is behind in $37$ of $252$ cells,
-all of them with $q>0$ and at most four goods more than agents, and the median difference shrinks
-to $0.06$.
+The comparison over all cells confirms the picture below strong agreement. Up to $\rho=0.5$, Round
+Robin is behind the random allocation in none of the $756$ cells; the median difference in the
+EFX rate is $0.60$ without agreement, $0.42$ at $\rho=0.25$ and $0.22$ at $\rho=0.5$. At
+$\rho=0.75$, Round Robin is behind in $37$ of $252$ cells, all of them with $q>0$ and at most
+four goods more than agents, and the median difference shrinks to $0.06$.
 
 Part of the advantage is not specific to Round Robin. With equal bundle sizes and similar values,
 every allocation tends to be EFX (Proposition~\ref{prop:theta-limit}): in the reference cell at
-Gini $0.06$ ($\theta=0.1$), the random allocation reaches $0.9997$. The advantage of Round Robin
-appears as soon as values differ. At Gini $0.14$ ($\theta=0.25$), the random allocation falls to
-$0.451$, while Round Robin stays at $0.959$; at Gini $0.28$ ($\theta=0.5$), the two reach $0.033$
-and $0.574$. Choosing by preference is what makes this difference.
+$\theta=0.1$, the random allocation reaches $0.9997$. The advantage of Round Robin appears as soon
+as values differ. At $\theta=0.25$, the random allocation falls to $0.451$, while Round Robin stays
+at $0.959$; at $\theta=0.5$, the two reach $0.033$ and $0.574$. Choosing by preference is what
+makes this difference.
 
 \section{Where Round Robin Fails Systematically}\label{sec:random-failure}
 
 The comparison reverses in one situation: under full agreement when the number of goods is not
 divisible by the number of agents. There, Round Robin fails EFX with certainty
-(Proposition~\ref{prop:identical}): the agent who picks last always envies the agent who picks
+(Proposition~\ref{prop:full-agreement}): the agent who picks last always envies the agent who picks
 first, even after removing any good from the first agent's bundle. In all $180$ cells with
 $\rho=1$ and $q>0$, not a single instance is EFX. The random allocation fails only almost always:
 it is ahead of Round Robin in $169$ of these cells and level in the other $11$, where both reach
 zero. The median difference is small, $0.034$, because the random allocation rarely succeeds either. The
 difference is largest when there are few goods: with $n=4$ agents and $m=5$ goods, the random allocation
-reaches $0.098$ at Gini $0.52$ ($\theta=1$), against zero for Round Robin.
+reaches $0.098$ at $\theta=1$, against zero for Round Robin.
 
 This is a systematic failure to reach EFX, not unfairness in a broader sense: Round Robin still
 guarantees EF1 in these cells, which the random allocation does not. The weakness lies in Round
@@ -71,7 +70,7 @@ Round Robin is behind in $35$ of $72$ cells, level in $8$ and ahead in $29$.
 
 \section{Reversing the Last Round as a Simple Remedy}\label{sec:reversed}
 
-The proof of Proposition~\ref{prop:identical} shows where Round Robin fails: an agent who receives
+The proof of Proposition~\ref{prop:full-agreement} shows where Round Robin fails: an agent who receives
 $r$ goods compares their bundle with an agent who picked earlier in every round and also receives
 an extra good. A simple change removes exactly this comparison. In the variant
 \textit{last round reversed}, the agents pick in the order $1,\dots,n$ in every round except the
@@ -93,9 +92,9 @@ than Round Robin in $1{,}191$ of $1{,}200$ cells and a lower one in none; the re
 are level. At $m=n+1$, all $120$ cells reach exactly $1$. Under full agreement with $q>0$, where
 Round Robin is always zero, the variant is above zero in $174$ of $180$ cells, with a median EFX
 rate of $0.699$. Figure~\ref{fig:random-full} shows, however, that this median rests
-on few goods and similar values. For $n=4$ agents and Gini $0.52$ ($\theta=1$), the variant reaches
+on few goods and similar values. For $n=4$ agents and $\theta=1$, the variant reaches
 $1.000$ at $m=5$, $0.688$ at $m=6$ and $0.323$ at $m=7$, but at most $0.075$ from $m=8$ on, and
-there all three mechanisms lie close to zero. At Gini $0.28$ ($\theta=0.5$), the variant holds up
+there all three mechanisms lie close to zero. At $\theta=0.5$, the variant holds up
 longer: $0.960$ at $m=6$, $0.826$ at $m=7$ and still $0.274$ at $m=13$, while Round Robin is zero
 at every $q>0$ and the random allocation stays below $0.10$. In the cells with $q>0$, the
 remaining failures of the variant must come from pairs with equal bundle sizes or from an agent
@@ -112,7 +111,6 @@ pairs; which of the two dominates we did not measure.
   \label{fig:random-full}
 \end{figure}
 
-\paragraph{Relation to literature.}
 \textcite[Thm.~5.2]{manurangsi2021} show that the variant is EFX with probability
 $1-O(1/\sqrt{q})$ for independent values with bounded density on $[0,1]$, and they remark that it
 fails with constant probability when $q$ is a constant of at least two
@@ -122,7 +120,6 @@ standard Round Robin and with a random allocation. \textcite[Conclusion]{celine2
 whether worst-case comparisons of picking sequences carry over to the average case; our
 comparison of Round Robin with the reversed last round is a small step in this direction.
 
-\paragraph{Recommendation.}
 Unless the people involved agree strongly, Round Robin is far better than dividing the goods
 somehow. When everyone agrees and the goods cannot be divided evenly, the last round should be
 reversed, which helps substantially as long as everyone receives few goods or the values are
