@@ -14,7 +14,7 @@ incomplete round, from $0$ to $3$, that is, from $m=12$ to $m=15$ records.
 
 \subsection{EFX Rate}\label{sec:divisibility-rate}
 
-How much the remainder matters depends on how similar the goods are in value. In the reference
+How much the remainder $q$ matters depends on how similar the goods are in value. In the reference
 cell, it hardly matters. As Figure~\ref{fig:divisibility} shows for dispersion $\theta=1$, Round
 Robin achieves EFX in $29.3\%$ of the $20{,}000$ instances with twelve records, and in $29.8\%$,
 $30.7\%$ and $34.2\%$ with one, two and three records left over. The extra records do not lower
@@ -33,10 +33,9 @@ The other two lines in Figure~\ref{fig:divisibility} show that this changes when
 similar in value. At $\theta=0.5$, the EFX rate falls from $57.4\%$ without a remainder to
 $41.2\%$ with one record left over. At $\theta=0.1$, it falls from $100\%$ to $49.9\%$, so a
 single extra record makes Round Robin fail EFX in about half of the instances. On all three lines,
-the EFX rate at $q=3$ lies above the rates at $q=1$ and $q=2$. We have no explanation for this
-rise.
+the EFX rate at $q=3$ lies above the rates at $q=1$ and $q=2$.
 
-To see whether this dependence on dispersion holds beyond the reference cell, we compare pairs of
+To see whether this dependence on dispersion $\theta$ holds beyond the reference cell, we compare pairs of
 cells that differ only in whether one good is left over. The two cells of a pair have $m=rn$ and
 $m=rn+1$ goods and the same number of agents $n$, number of goods per agent $r$, agreement $\rho$
 and dispersion $\theta$. Our design contains such pairs for $r=2$ and $r=3$, because it ends at
@@ -45,10 +44,10 @@ agents, $2$ numbers of goods per agent and $5$ levels of agreement). From $\thet
 $\theta=0.75$, the EFX rate without a remainder is higher in all $40$ pairs. At $\theta=1$, it is
 higher in $30$ pairs, and at $\theta=1.5$ in only $13$. The more similar the values, the more
 reliably a remainder lowers the EFX rate. When values are very unequal, a remainder lowers it in
-only a third of the pairs. In a world with more agreement, the remainder matters more: the EFX
-rate without a remainder is higher in $36$ of the $48$ pairs at $\rho=0$, and in $38$, $40$, $44$
-and $45$ pairs as agreement grows to $\rho=1$. In the remaining $3$ pairs at $\rho=1$, both cells
-have an EFX rate of $0\%$.
+only a third of the pairs. \textcolor{red}{In a world with more agreement, the remainder matters more: the EFX
+rate without a remainder is higher in $36$ of the $48$ pairs at $\rho=0$, 
+and in $45$ pairs as agreement grows to $\rho=1$. In the remaining $3$ pairs at $\rho=1$, both cells
+have an EFX rate of $0\%$.}
 
 Two groups of these pairs are special cases, which we now turn to: the $40$ pairs at the smallest
 dispersion and the $48$ pairs under full agreement.
