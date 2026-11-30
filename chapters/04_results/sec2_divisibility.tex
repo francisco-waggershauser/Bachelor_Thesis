@@ -14,6 +14,12 @@ incomplete round, from $0$ to $3$, that is, from $m=12$ to $m=15$ records.
 
 \subsection{EFX Rate}\label{sec:divisibility-rate}
 
+How much the remainder matters depends on how similar the goods are in value. In the reference
+cell, it hardly matters. As Figure~\ref{fig:divisibility} shows for dispersion $\theta=1$, Round
+Robin achieves EFX in $29.3\%$ of the $20{,}000$ instances with twelve records, and in $29.8\%$,
+$30.7\%$ and $34.2\%$ with one, two and three records left over. The extra records do not lower
+the EFX rate, which even rises slightly with the remainder.
+
 \begin{figure}[H]
   \centering
   \includegraphics{fig44_divisibility_rate_rho05.pdf}
@@ -22,6 +28,58 @@ incomplete round, from $0$ to $3$, that is, from $m=12$ to $m=15$ records.
   point rests on $R=20{,}000$ instances. The lines between the points are for illustration only.}
   \label{fig:divisibility}
 \end{figure}
+
+The other two lines in Figure~\ref{fig:divisibility} show that this changes when the records are
+similar in value. At $\theta=0.5$, the EFX rate falls from $57.4\%$ without a remainder to
+$41.2\%$ with one record left over. At $\theta=0.1$, it falls from $100\%$ to $49.9\%$, so a
+single extra record makes Round Robin fail EFX in about half of the instances. On all three lines,
+the EFX rate at $q=3$ lies above the rates at $q=1$ and $q=2$. We have no explanation for this
+rise.
+
+To see whether this dependence on dispersion holds beyond the reference cell, we compare pairs of
+cells that differ only in whether one good is left over. The two cells of a pair have $m=rn$ and
+$m=rn+1$ goods and the same number of agents $n$, number of goods per agent $r$, agreement $\rho$
+and dispersion $\theta$. Our design contains such pairs for $r=2$ and $r=3$, because it ends at
+$m=4n$ goods. This gives $240$ pairs, $40$ at each of the six levels of dispersion ($4$ numbers of
+agents, $2$ numbers of goods per agent and $5$ levels of agreement). From $\theta=0.1$ to
+$\theta=0.75$, the EFX rate without a remainder is higher in all $40$ pairs. At $\theta=1$, it is
+higher in $30$ pairs, and at $\theta=1.5$ in only $13$. The more similar the values, the more
+reliably a remainder lowers the EFX rate. When values are very unequal, a remainder lowers it in
+only a third of the pairs. In a world with more agreement, the remainder matters more: the EFX
+rate without a remainder is higher in $36$ of the $48$ pairs at $\rho=0$, and in $38$, $40$, $44$
+and $45$ pairs as agreement grows to $\rho=1$. In the remaining $3$ pairs at $\rho=1$, both cells
+have an EFX rate of $0\%$.
+
+Two groups of these pairs are special cases, which we now turn to: the $40$ pairs at the smallest
+dispersion and the $48$ pairs under full agreement.
+
+At the smallest dispersion, divisibility decides whether Round Robin achieves EFX. With
+$\theta=0.1$, the EFX rate is exactly $100\%$ in all $60$ cells of our design without a
+remainder, for every number of agents, every number of goods per agent and every level of
+agreement. In none of the $150$ cells with a remainder does it reach $100\%$, and the highest
+value there is $94.2\%$. These measurements match a limit that holds in general.
+
+\begin{proposition}\label{prop:theta-limit}
+Suppose that $q=0$. Then, at every level of agreement $\rho$, the probability that Round Robin
+achieves EFX tends to one as the dispersion $\theta$ tends to zero.
+\end{proposition}
+
+\begin{proof}
+Fix the scores $Z_{ig}$ of an instance. By Lemma~\ref{lem:thetainv}, the Round Robin allocation
+does not depend on $\theta$. Since $q=0$ and $m>n$, every agent receives $r\geq2$ goods. As
+$\theta\to0$, every value $v_i(g)=\exp(\theta Z_{ig})$ tends to one, so for every pair of agents
+\[
+  \aij=\frac{v_i(A_i)}{v_i(A_j)-\min_{g\in A_j}v_i(g)}\;\longrightarrow\;\frac{r}{r-1}>1 .
+\]
+Hence there is a $\theta_0>0$, which depends on the instance, such that the allocation is EFX for
+all $\theta<\theta_0$. The probability of EFX is the expectation of this indicator, which tends to
+one by dominated convergence.
+\end{proof}
+
+The proof uses only that all bundles have the same size, so the limit holds for every allocation
+with equal bundle sizes, not only for Round Robin. With a remainder, an agent with $r$ goods
+compares their bundle with one of $r+1$ goods, and the same limit equals exactly one, which
+guarantees nothing.
 
 \begin{figure}[H]
   \centering
@@ -33,7 +91,38 @@ incomplete round, from $0$ to $3$, that is, from $m=12$ to $m=15$ records.
   \label{fig:divisibility-full}
 \end{figure}
 
-\subsection{Identical Valuations without Divisibility}\label{sec:divisibility-identical}
+Full agreement shows the opposite extreme. When all agents rank the goods in the same order
+($\rho=1$), a single record left over is enough for Round Robin to fail EFX in every instance. As
+Figure~\ref{fig:divisibility-full} shows, all three lines lie at $0\%$ from $q=1$ on. Without a
+remainder, dispersion still separates them: the EFX rate is $100\%$ at $\theta=0.1$, $4.7\%$ at
+$\theta=0.5$ and $0.03\%$ at $\theta=1$. At $\theta=0.1$, one extra record thus moves the EFX rate
+from $100\%$ to $0\%$. Over the whole design, the EFX rate is $0\%$ in all $180$ cells with full
+agreement and a remainder, at every level of dispersion. This, too, holds in general.
+
+\begin{proposition}\label{prop:full-agreement}
+Suppose that $\rho=1$ and $q\geq1$. Then, at every level of dispersion $\theta$ and for every
+number of agents $n$, Round Robin is almost surely not EFX.
+\end{proposition}
+
+\begin{proof}
+With $\rho=1$, all agents have the same values $v(g)=\exp(\theta W_g)$, and with probability one
+no two goods have the same value. Number the goods by rank, from the most valuable good $1$ to the
+least valuable good $m$. Since every agent takes the most valuable remaining good, the goods are
+picked in the order of their ranks. Agent $1$ therefore receives the goods $1,n+1,\dots,rn+1$, which are $r+1$ goods because $q\geq1$. Agent $n$ picks last in every
+round and receives the goods $n,2n,\dots,rn$. The least valuable good in $A_1$ is $rn+1$.
+Removing it leaves the goods $kn+1$ for $k=0,\dots,r-1$, and each of them ranks above the good
+$(k+1)n$ of agent $n$. Hence $v(A_1\setminus\{rn+1\})>v(A_n)$, and agent $n$ violates EFX towards
+agent $1$.
+\end{proof}
+
+An EFX allocation nevertheless exists in all these instances, because identical valuations always
+admit one \parencite[Thm.~4.2]{plaut2020}. It is Round Robin that fails, not the problem.
+
+\textcite[Thm.~3.1 and 4.1]{manurangsi2019} find a similar role of divisibility for envy-freeness
+itself. With independent values, an envy-free allocation exists with high probability if the
+number of goods is a multiple of the number of agents, and is unlikely to exist for a range of
+numbers of goods that are far from such a multiple. In our results, divisibility decides in the
+same way whether Round Robin achieves EFX, but only when values are similar or agents fully agree.
 
 \subsection{Severity of Failures}\label{sec:divisibility-severity}
 
