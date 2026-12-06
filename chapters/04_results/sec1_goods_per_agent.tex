@@ -13,6 +13,8 @@ dispersion stay at the reference levels, $\rho=0.5$ and $\theta=1$.
 
 \subsection{EFX Rate}\label{sec:goods-rate}
 
+
+%Variation im Satzanfang wie 4.x.1
 As Figure~\ref{fig:goods} shows, Round Robin achieves EFX more often when every agent receives
 more goods. With two goods per agent, the EFX rate is $21.2\%$, with $15{,}755$ failures among
 $R=20{,}000$ instances. It rises to $29.3\%$ with three goods and to $40.9\%$ with four goods, where
@@ -42,12 +44,17 @@ the other $20$, all under full agreement with $q=0$, the EFX rate falls as the n
 agent grows, towards zero. In our data, more goods per
 agent thus help Round Robin as long as the agents do not agree too strongly.
 
+%beraten, ob hier dann eine subsection noch sinn macht, wenn wir sonst alle lemmas eingebettet haben
 \subsection{At Most Two Goods and Distinct Favourite Goods}\label{sec:bundlesize}
 
 With two goods per agent, there is a case in which Round Robin is guaranteed to achieve EFX. It
-depends on whether the agents have different favourite goods. We call an instance
+depends on whether the agents have different 
+%ich würde das in einem halbsatz noch präzisieren was es heißt dass alle ihr favorite good bekommen: so ",that is when..."
+favourite goods. We call an instance
 \textit{collision-free} if all agents have different favourite goods. Under full agreement
 ($\rho=1$), all agents have the same favourite good, so no instance is collision-free.
+
+%Wieso heißt es hier eigentlich Lemma und die anderen heißen Proposition? Was passt besser wenn wir es vereinheitlichen?
 
 \begin{lemma}\label{lem:bundlesize}
 Suppose that all agents have different favourite goods. Then under Round Robin, no agent violates
@@ -108,7 +115,10 @@ right of the break, the EFX rate recovers unevenly, to $0.941$ at $m=16$.
   \includegraphics{fig43_goods_break.pdf}
   \caption{EFX rate of Round Robin among collision-free instances against the number of goods
   $m$, for $n=4$ agents, agreement $\rho=0.5$ and dispersion $\theta=1$. Left of the dashed line,
-  no agent receives more than two goods. The number of collision-free instances per point ranges
+  no agent receives more than two goods. 
+
+  %vllt unnötig dieser satz
+  The number of collision-free instances per point ranges
   from $861$ at $m=5$ to $4{,}928$ at $m=16$ out of $R=20{,}000$. The line between the points is
   for illustration only.}
   \label{fig:goods-break}
@@ -120,6 +130,8 @@ per agent, from $21.2\%$ with two to $29.3\%$ with three (Figure~\ref{fig:goods}
 
 \subsection{Severity of Failures}\label{sec:goods-severity}
 
+
+%wieder einleitung anpassen
 Figure~\ref{fig:goods-survival} shows the survival curves for two, three and four goods per
 agent. A curve for more goods per agent never lies below a curve for fewer goods, so more rounds
 reduce both the number and the depth of failures. The median of $\astar$ among the instances that
