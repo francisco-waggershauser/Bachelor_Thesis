@@ -41,11 +41,7 @@ rounds $r$. At $\theta=0.1$, $0.25$ and $0.5$, the twin without a remainder has 
 rate in all $100$ pairs at each level. At $\theta=0.75$ this holds in $88$ pairs, at $\theta=1$
 in $55$ and at $\theta=1.5$ in only $24$ (Tables~\ref{tab:full-gini} and~\ref{tab:full-spearman}).
 When values are similar, a remainder always lowers the EFX rate. When values are very unequal, it
-does so in only about a quarter of the pairs. 
-%überlegen ob man das  nächste nicht weglassen kann.
-The pairs share their random numbers
-(Section~\ref{sec:design}), so the count describes one pattern rather than independent
-confirmations.
+does so in only about a quarter of the pairs.
 
 Two cases behave in an extreme way: very similar values without a remainder, and full agreement
 with a remainder. For both, there is a proof.
@@ -57,30 +53,26 @@ agreement. In none of the $150$ cells with a remainder does it reach $100\%$, an
 value there is $94.2\%$. These measurements match a limit that holds in general.
 
 \begin{proposition}\label{prop:theta-limit}
-Suppose that $q=0$. Then, at every level of agreement $\rho$, 
-%ich mag das mit probability nicht. Ich möchte den Satz ohne probability 
-\textcolor{red}{the probability that Round Robin
-achieves EFX tends to one as the dispersion $\theta$ tends to zero.}
+Fix any draw of the scores $Z_{ig}$ and suppose that $q=0$ (with $m>n$). Then there exists a
+threshold $\theta_0>0$ such that the Round Robin allocation is EFX for all $\theta<\theta_0$.
 \end{proposition}
 
 \begin{proof}
-Fix the scores $Z_{ig}$ of an instance. By Lemma~\ref{lem:thetainv}, the Round Robin allocation
-does not depend on $\theta$. Since $q=0$ and $m>n$, every agent receives $r\geq2$ goods. As
-$\theta\to0$, every value $v_i(g)=\exp(\theta Z_{ig})$ tends to one, so for every pair of agents
+By Lemma~\ref{lem:thetainv}, the Round Robin allocation does not depend on $\theta$. Since $q=0$
+and $m>n$, every agent receives $r\geq2$ goods. As $\theta\to0$, every value
+$v_i(g)=\exp(\theta Z_{ig})$ tends to one, so for every pair of agents
 \[
   \aij=\frac{v_i(A_i)}{v_i(A_j)-\min_{g\in A_j}v_i(g)}\;\longrightarrow\;\frac{r}{r-1}>1 .
 \]
-Hence there is a $\theta_0>0$, which depends on the instance, such that the allocation is EFX for
-all $\theta<\theta_0$. \textcolor{red}
-%konvergenz gut probability raus
-{The probability of EFX is the expectation of this indicator, which tends to
-one by convergence.}
+Since there are finitely many pairs, there exists a $\theta_0>0$ such that $\aij>1$ for every pair
+and every $\theta<\theta_0$. The allocation is then EFX.
 \end{proof}
 
-The proof uses only that all bundles have the same size, so the limit holds for every allocation
-with equal bundle sizes, not only for Round Robin. With a remainder, an agent with $r$ goods
-compares their bundle with one of $r+1$ goods, and the same limit equals exactly one, which
-guarantees nothing.
+Every fixed instance therefore becomes EFX once dispersion is small enough, which explains why the
+EFX rate reaches $100\%$ at $\theta=0.1$ whenever $q=0$. The argument uses only that all bundles
+have the same size, so it holds for every allocation with equal bundle sizes, not only for Round
+Robin. With a remainder, an agent with $r$ goods compares their bundle with one of $r+1$ goods,
+and the same limit equals exactly one, which guarantees nothing.
 
 \begin{figure}[H]
   \centering
@@ -100,14 +92,11 @@ $\theta=0.5$ and $0.03\%$ at $\theta=1$. At $\theta=0.1$, one extra record thus 
 from $100\%$ to $0\%$. Over the whole design, the EFX rate is $0\%$ in all $180$ cells with full
 agreement and a remainder, at every level of dispersion. This, too, holds in general.
 
-
-\textcolor{red}{
 \begin{proposition}\label{prop:full-agreement}
-%all agents have the same values ist ungenau. bitte den satz eindeutiger oder klarer formulieren
-Suppose that all agents have the same values, that no two goods have the same value and that
-$q\geq1$. Then the Round Robin allocation is not EFX.
+Suppose that all agents assign the same value to each good, $v_i(g)=v_j(g)$ for all $i,j\in N$ and
+$g\in M$, that all goods have distinct values, and that $q\geq1$. Then the Round Robin allocation
+is not EFX.
 \end{proposition}
-}
 
 \begin{proof}
 We compare the agent who picks first with the agent who picks last. Since all agents rank the
@@ -119,24 +108,13 @@ round. The last agent therefore still envies the first agent after the first age
 is removed, which violates EFX.
 \end{proof}
 
+Under full agreement ($\rho=1$), the private component vanishes and every agent assigns the same
+value $v_i(g)=\exp(\theta W_g)$ to good $g$. Because the values are continuous, all goods have
+distinct values, so Proposition~\ref{prop:full-agreement} applies and Round Robin never achieves
+EFX when $q\geq1$, at every level of dispersion and for every number of agents.
 
-%hier wieder dieses probability raus
-With $\rho=1$, \textcolor{red}{all agents have the same values, and two goods have the same value with
-probability zero.} In our model, Round Robin therefore never achieves EFX under full agreement
-with a remainder, at every level of dispersion and for every number of agents.
-
-
-%der absatz kann bleiben
-\textcolor{red}{An EFX allocation nevertheless exists in all these instances, because identical valuations always
-admit one \parencite[Thm.~4.2]{plaut2020}. It is Round Robin that fails, not the problem.}
-
-
-%der hier wahrscheinlich eher raus wiederspricht mMn Matthias idee von diesem paper abteil. und es nicht nah genug wie plaut
-\textcolor{red}{\textcite[Thm.~3.1 and 4.1]{manurangsi2019} find a similar role of divisibility for envy-freeness
-itself. With independent values, an envy-free allocation exists with high probability if the
-number of goods is a multiple of the number of agents, and is unlikely to exist for a range of
-numbers of goods that are far from such a multiple. In our results, divisibility decides in the
-same way whether Round Robin achieves EFX, but only when values are similar or agents fully agree.}
+An EFX allocation nevertheless exists in all these instances, because identical valuations always
+admit one \parencite[Thm.~4.2]{plaut2020}. It is Round Robin that fails, not the problem.
 
 \subsection{Severity of Failures}\label{sec:divisibility-severity}
 
@@ -161,12 +139,10 @@ At $\theta=1$, the four curves lie close together and rise slightly with the rem
 median of $\astar$ among the instances that are not EFX is $0.60$, $0.63$, $0.65$ and $0.67$ for
 $q=0$ to $3$, and the conditional $5\%$ quantile is $0.23$, $0.25$, $0.26$ and $0.28$. A missing
 good to divide evenly therefore does not make failures more severe at the reference dispersion.
-
-%überelegen ob wir vllt dann ne grafik dafür machen, ob wir es so lassen oder rausnehmen
-\textcolor{red}{At $\theta=0.1$, by contrast, failures without divisibility are frequent but narrow: between
+At $\theta=0.1$, by contrast, failures without divisibility are frequent but narrow: between
 $40\%$ and $53\%$ of the instances fail for $q=1$ to $3$, yet the median of the failures lies
 between $0.97$ and $0.98$ and the conditional $5\%$ quantile between $0.92$ and $0.93$, so even
-the worst failures miss EFX by less than ten percent.}
+the worst failures miss EFX by less than ten percent.
 
 When the goods are worth roughly the same, Round Robin should therefore be used with a number of
 goods that can be divided evenly among the people, and under full agreement it should never be

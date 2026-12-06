@@ -4,24 +4,23 @@
 %% of full agreement without divisibility is already in Section 4.1. Survival curves show that
 %% failures also become more severe.
 
-Agreement describes how similarly the agents rank the goods. 
-%Auch hier inhaltlich nicht falsch. Erinnere dich aber an den Kommentar von Matthias wo er den Rockervergleich toll fand. Ich den vergleich machen mit "Two children who are rock fans and therefore have a high agreement whereas a child that loves rock and the other who likes Pop have less agreement
-\textcolor{red}{Two children who both want the same
-records first agree strongly; children with different tastes agree little.} We vary it over its five levels, $\rho=0$, $0.25$, $0.5$, $0.75$ and $1$,
-and keep everything else at the reference cell: $n=4$ agents, $m=12$ goods and dispersion
-$\theta=1$.
+Agreement describes how similarly the agents rank the goods. Two children who are both rock fans
+agree strongly because both want the same records first, whereas one child who loves rock and
+another who prefers pop agree much less. We vary it over its five levels, $\rho=0$, $0.25$, $0.5$,
+$0.75$ and $1$, and keep everything else at the reference cell: $n=4$ agents, $m=12$ goods and
+dispersion $\theta=1$.
 
 \subsection{EFX Rate}\label{sec:agreement-rate}
 
-\textcolor{red}{As Figure~\ref{fig:agreement} shows, Round Robin achieves EFX less often in a world with more
-agreement.} Without agreement, $74.1\%$ of the instances are EFX. The EFX rate falls to $51.5\%$
-at $\rho=0.25$, to $29.3\%$ at $\rho=0.5$ and to $10.9\%$ at $\rho=0.75$. Under full agreement it
-is $0.03\%$, which are $6$ of $20{,}000$ instances. The decline is steep from the start: each of
-the first two steps costs about $22$ percentage points, and at $\rho=0.5$ the EFX rate is already
-less than half of its value without agreement. The direction of this decline is plausible, because
-under agreement the good that one agent picks tends to be the good that the next agent wanted as
-well. Later agents then lose goods they value highly to earlier agents, and exactly these goods
-make the earlier bundles attractive to them.
+Higher agreement lowers the EFX rate of Round Robin sharply (Figure~\ref{fig:agreement}). Without
+agreement, $74.1\%$ of the instances are EFX. The EFX rate falls to $51.5\%$ at $\rho=0.25$, to
+$29.3\%$ at $\rho=0.5$ and to $10.9\%$ at $\rho=0.75$. Under full agreement it is $0.03\%$, which
+are $6$ of $20{,}000$ instances. The decline is steep from the start: each of the first two steps
+costs about $22$ percentage points, and at $\rho=0.5$ the EFX rate is already less than half of
+its value without agreement. The direction of this decline is plausible, because under agreement
+the good that one agent picks tends to be the good that the next agent wanted as well. Later
+agents then lose goods they value highly to earlier agents, and exactly these goods make the
+earlier bundles attractive to them.
 
 \begin{figure}[H]
   \centering
@@ -37,8 +36,7 @@ each of the six levels of dispersion, we follow the EFX rate over the five level
 $240$ of these $252$ courses, we measure an EFX rate that falls strictly at each of the four steps
 (Tables~\ref{tab:full-gini} and~\ref{tab:full-spearman}). The $12$ exceptions are exactly the
 courses with $q=0$ and $\theta=0.1$. There the EFX rate equals $1$ at every level of agreement, so
-it cannot fall (Proposition~\ref{prop:theta-limit}). The $252$ courses are not independent
-confirmations, since all cells share the same random seeds (Section~\ref{sec:design}).
+it cannot fall (Proposition~\ref{prop:theta-limit}).
 
 Under full agreement $\rho = 1$ without divisibility, Round Robin never achieves EFX
 (Proposition~\ref{prop:full-agreement}). The reference cell is divisible, so this result does not
@@ -48,20 +46,15 @@ divisible cells under full agreement, the EFX rate depends on dispersion
 
 \subsection{Severity of Failures}\label{sec:agreement-severity}
 
-
-%Hier auch inhaltlich nix falsch einfach in anderen wörtern um variation in den lesefluss zu bringen
-Figure~\ref{fig:agreement-survival} shows, for every level of agreement, the share of instances
-with 
-%Ich würde es dem Leser an dieser Stelle einfach machen und zusätzlich zu $\alpha^*\geq\alpha$ noch sprachlich hinzufügen, was das bedeutet.
-$\astar\geq\alpha$. Each curve ends at $\alpha=1$ in the EFX rate of
-Figure~\ref{fig:agreement}. The curves are ordered over the whole range of $\alpha$: a curve for
-more agreement never lies above a curve for less agreement by more than 
-%0.0001 was?
-$0.0001$. For small
-$\alpha$ they lie close together, and from there on they fan out into the middle range of
-$\astar$. The curve for full agreement has a different shape from the others: it falls steeply
-between $\alpha=0.3$ and $\alpha=0.7$ and is almost flat above $0.8$. In this world nearly every
-instance fails, and most failures are moderate.
+Stronger agreement also deepens the failures that remain
+(Figure~\ref{fig:agreement-survival}). For every level of agreement, the figure shows the share of
+instances that achieve at least $\alpha$-EFX ($\astar\geq\alpha$). Each curve ends at $\alpha=1$
+in the EFX rate of Figure~\ref{fig:agreement}. The curves are ordered over the whole range of
+$\alpha$: a curve for more agreement never lies above a curve for less agreement by more than
+$0.01$ percentage points. For small $\alpha$ they lie close together, and from there on they fan
+out into the middle range of $\astar$. The curve for full agreement has a different shape from
+the others: it falls steeply between $\alpha=0.3$ and $\alpha=0.7$ and is almost flat above $0.8$.
+In this world nearly every instance fails, and most failures are moderate.
 
 \begin{figure}[H]
   \centering
@@ -76,13 +69,11 @@ instance fails, and most failures are moderate.
 
 Very severe failures remain rare at every level. The share of instances with $\astar<0.2$ rises
 from $0.3\%$ without agreement to $7.2\%$ under full agreement. This is why the conditional
-$5\%$ quantile, falls only modestly: it is $0.32$, $0.27$, $0.23$,
-$0.21$ and $0.18$ for the five levels. Read alone, it would understate how much the failures
-worsen. The curves show otherwise. The median of $\astar$ among the instances that are not EFX
-falls from $0.74$ to $0.68$, $0.60$, $0.54$ and $0.44$. In a world with more agreement, 
-%ich checke was gemeint ist, aber trotzdem etwas klarer schreiben
-Round Robin
-therefore fails more often, and it also fails by more.
+$5\%$ quantile falls only modestly: it is $0.32$, $0.27$, $0.23$, $0.21$ and $0.18$ for the five
+levels. Read alone, it would understate how much the failures worsen. The curves show otherwise.
+The median of $\astar$ among the instances that are not EFX falls from $0.74$ to $0.68$, $0.60$,
+$0.54$ and $0.44$. In a world with stronger agreement, Round Robin therefore fails to achieve EFX
+more often, and its failing allocations also fall further short of EFX.
 
 The less the people involved agree on what is valuable, the more Round Robin can be relied on to
 deliver EFX. Where they agree strongly, Round Robin should be expected to miss EFX, and by a clear

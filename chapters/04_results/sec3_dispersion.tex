@@ -7,8 +7,9 @@
 
 Dispersion describes how far apart the values of the goods lie. When the four children divide a
 set of similar records, every record is worth about the same. When the collection contains a few
-rare first pressings and many ordinary ones, the values differ greatly. We vary it over its six levels, from $\theta=0.1$ to $\theta=1.5$, and
-keep everything else at the reference cell: $n=4$ agents, $m=12$ goods and agreement $\rho=0.5$.
+rare first pressings and many ordinary ones, the values differ greatly. We vary it over its six
+levels, from $\theta=0.1$ to $\theta=1.5$, and keep everything else at the reference cell: $n=4$
+agents, $m=12$ goods and agreement $\rho=0.5$.
 
 One fact shapes the whole section. Round Robin only uses the agents' rankings of the goods, and
 dispersion does not change any ranking. The allocation is therefore the same for every level of
@@ -34,71 +35,53 @@ $\theta=1$ and $23.0\%$ at $\theta=1.5$, with $15{,}407$ failures at the last le
   \label{fig:dispersion}
 \end{figure}
 
+Because Section~\ref{sec:divisibility} showed that the role of divisibility depends on dispersion,
+Figure~\ref{fig:dispersion} also includes a cell with one additional good, $m=13$ ($q=1$, dashed
+line), where one agent receives four goods and the others three. The two lines differ sharply when
+the values are similar and coincide when they are not. At $\theta=0.1$, the EFX rate is $100\%$
+with $m=12$ but only $49.9\%$ with $m=13$. At $\theta=1$, the two cells reach $29.3\%$ and
+$29.8\%$, and at $\theta=1.5$ the cell with the additional good is even slightly ahead, $25.4\%$
+against $23.0\%$. Without divisibility, the EFX rate also declines with dispersion, but from a
+much lower starting point and much more gently. Whether the number of goods is divisible by the
+number of agents therefore matters only when the values of the goods are similar, as
+Section~\ref{sec:divisibility} already showed.
 
-%hier hübsch knapp erwähnen dass ja teilbarkeit wie im vorherigen kapitel gezeigt zusammenhängt - deswegen zeigen wir das auch
-The dashed line adds a cell with a single additional good, $m=13$, in which one agent receives
-four goods and the others three. The two lines differ sharply when the values are similar and
-coincide when they are not. At $\theta=0.1$, the EFX rate is $100\%$ with $m=12$ but only
-$49.9\%$ with $m=13$. At $\theta=1$, the two cells reach $29.3\%$ and $29.8\%$, and at
-$\theta=1.5$ the cell with the additional good is even slightly ahead, $25.4\%$ against $23.0\%$.
-Without divisibility, the EFX rate also declines with dispersion, but from a much lower starting
-point and much more gently. Whether the number of goods is divisible by the number of agents
-therefore matters only when the values of the goods are similar, as Section~\ref{sec:divisibility}
-already showed.
+\begin{proposition}\label{prop:mn1}
+Suppose that $m=n+1$. Then, for any fixed draw of the scores $Z_{ig}$, whether the Round Robin
+allocation is EFX does not depend on the dispersion $\theta$.
+\end{proposition}
 
+\begin{proof}
+With $m=n+1$, only one agent receives two goods and every other agent receives one. For every pair
+that can violate EFX, the comparison then reduces to a comparison of single goods, which depends
+only on the rankings. By Lemma~\ref{lem:thetainv}, dispersion does not change any ranking, so the
+outcome of every EFX comparison is the same for every $\theta>0$.
+\end{proof}
 
-%Eigentlich cool. Aber ich glaube es ist die falsche stelle. 1. weil es hier um die teilbarkeit geht. 2. weil auf der x achse m ist und 3. ein effekt der erst beI der vollen rundenzahl thematisiert wird (mehr güter helfen der quote) schon sichtbar ist. Vielleicht kann man dieses zusammenspiel von spreizung und r und q später schon einbauen.
-\textcolor{red}{Figure~\ref{fig:dispersion-limit} shows what this means across numbers of goods for $n=4$ agents.
-At $\theta=0.1$, the EFX rate jumps to exactly $1$ at $m=8$, $12$ and $16$ and lies between
-$12.2\%$ and $60.5\%$ at all other numbers of goods. At $\theta=1$, the pattern has vanished: the
-EFX rate rises gently from $15.0\%$ at $m=5$ to $40.9\%$ at $m=16$, and the divisible cells stand
-out only slightly.}
+In the stored cells, the EFX rate at $m=n+1$ is therefore identical instance by instance across
+all six levels of dispersion.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics{fig42_dispersion_limit.pdf}
-  \caption{EFX rate of Round Robin against the number of goods $m$, for $n=4$ agents and agreement
-  $\rho=0.5$, at dispersion $\theta=0.1$ and $\theta=1$. Hollow markers: $m$ divisible by $n$
-  ($q=0$). Each point rests on $R=20{,}000$ instances. The lines between the points are for
-  illustration only.}
-  \label{fig:dispersion-limit}
-\end{figure}
-
-
-%okey ich verstehe dass das quasi ein satz ist. Dann mach es aber auch in der form dann wäre hübsch im nächsten absatz darauf zurück zu verweisen
-\textcolor{red}{The corner of the design does not depend on dispersion at all. With $m=n+1$, only one agent
-receives two goods and every other agent receives one. For every pair that can violate EFX, the
-comparison then reduces to a comparison of single goods, which depends only on the rankings. Since
-dispersion does not change rankings, the EFX rate at $m=n+1$ is the same for every level of
-dispersion. In the stored cells it is identical instance by instance.}
-
-
-%Faktisch nicht falsch, der absatz ist genau richtig so, aber einleitungssatz bitte etwas umscrheiben 
-Does the decline hold beyond the reference cell? We leave out the combinations in which the EFX
-rate cannot change: those with $m=n+1$, where it does not depend on dispersion, and those with
-full agreement $\rho = 1$ and $q>0$, where it is always zero
-(Proposition~\ref{prop:full-agreement}). This leaves $164$ courses over the six levels of
-dispersion. In $144$ of them, the EFX rate falls at every one of the five steps
-(Tables~\ref{tab:full-gini} and~\ref{tab:full-spearman}). Of the $20$ exceptions, three under full
-agreement $\rho = 1$ with $q=0$ reach zero before the highest level of dispersion and stay there;
-%das inhaltlich gleich lassen aber einfach nochmal klarer formulieren
-most of the
-others fail to fall only at the first step, from $\theta=0.1$ to $\theta=0.25$, where the rate
-stays flat or rises by at most $0.24$ percentage points; two further exceptions have $n=2$ agents
-and $m=5$ or $m=7$ goods, where the EFX rate hardly moves at all. In our data, the EFX rate thus
-never rises noticeably with dispersion, and it falls clearly whenever the number of goods is
-divisible.
+This decline extends across the rest of the design. Excluding the two cases in which the EFX rate
+cannot vary with dispersion, namely $m=n+1$ (Proposition~\ref{prop:mn1}) and $\rho=1$ with $q>0$
+(Proposition~\ref{prop:full-agreement}), leaves $164$ courses over the six levels of $\theta$. In
+$144$ of them, the EFX rate falls at every step (Tables~\ref{tab:full-gini}
+and~\ref{tab:full-spearman}). The $20$ exceptions are minor. Three courses at $\rho=1$ and $q=0$
+already hit $0\%$ before $\theta=1.5$ and stay there. Fifteen fail to fall only at the first step,
+from $\theta=0.1$ to $\theta=0.25$, staying flat or rising by at most $0.24$ percentage points.
+The last two courses, with $n=2$ agents and $m=5$ or $m=7$ goods, stay nearly constant across all
+levels. In our data, the EFX rate thus never rises noticeably with dispersion, and it falls
+clearly whenever the number of goods is divisible.
 
 \subsection{Severity of Failures}\label{sec:dispersion-severity}
 
-Figure~\ref{fig:dispersion-survival} shows the survival curves of the reference cell, one per
-level of dispersion. Because the allocation is the same at every level, the curves compare the
-same allocations under different spreads of values. The curve for $\theta=0.1$ stays at $1$,
-since no instance fails. With growing dispersion, the curves move down and to the left at every
-level of $\alpha$. The median of $\astar$ among the instances that are not EFX falls from $0.96$
-at $\theta=0.25$ to $0.85$, $0.73$, $0.60$ and $0.41$ at the four higher levels, and the
-conditional $5\%$ quantile falls from $0.84$ to $0.59$, $0.37$, $0.23$ and $0.08$. Severe failures
-appear only at high dispersion: the share of instances with $\astar<0.2$ is zero up to
+As dispersion grows, Round Robin not only fails more often but also misses EFX by more
+(Figure~\ref{fig:dispersion-survival}). Because the allocation is the same at every level, the
+curves compare the same allocations under different spreads of values. The curve for $\theta=0.1$
+stays at $1$, since no instance fails. With growing dispersion, the curves move down and to the
+left at every level of $\alpha$. The median of $\astar$ among the instances that are not EFX falls
+from $0.96$ at $\theta=0.25$ to $0.85$, $0.73$, $0.60$ and $0.41$ at the four higher levels, and
+the conditional $5\%$ quantile falls from $0.84$ to $0.59$, $0.37$, $0.23$ and $0.08$. Severe
+failures appear only at high dispersion: the share of instances with $\astar<0.2$ is zero up to
 $\theta=0.5$, $0.2\%$ at $\theta=0.75$, $2.4\%$ at $\theta=1$ and $16.3\%$ at $\theta=1.5$.
 
 \begin{figure}[H]
