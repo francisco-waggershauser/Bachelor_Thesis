@@ -40,12 +40,12 @@ that is identical in everything except that the goods divide evenly, at the same
 rounds $r$. At $\theta=0.1$, $0.25$ and $0.5$, the twin without a remainder has the higher EFX
 rate in all $100$ pairs at each level. At $\theta=0.75$ this holds in $88$ pairs, at $\theta=1$
 in $55$ and at $\theta=1.5$ in only $24$ (Tables~\ref{tab:full-gini} and~\ref{tab:full-spearman}).
-When values are similar, a remainder always lowers the EFX rate; when values are very unequal, it
+When values are similar, a remainder always lowers the EFX rate. When values are very unequal, it
 does so in only about a quarter of the pairs. The pairs share their random numbers
 (Section~\ref{sec:design}), so the count describes one pattern rather than independent
 confirmations.
 
-Two edges behave in an extreme way: very similar values without a remainder, and full agreement
+Two cases behave in an extreme way: very similar values without a remainder, and full agreement
 with a remainder. For both, there is a proof.
 
 At the smallest dispersion, divisibility decides whether Round Robin achieves EFX. With
@@ -55,8 +55,8 @@ agreement. In none of the $150$ cells with a remainder does it reach $100\%$, an
 value there is $94.2\%$. These measurements match a limit that holds in general.
 
 \begin{proposition}\label{prop:theta-limit}
-Suppose that $q=0$. Then, at every level of agreement $\rho$, the probability that Round Robin
-achieves EFX tends to one as the dispersion $\theta$ tends to zero.
+Suppose that $q=0$. Then, at every level of agreement $\rho$, \textcolor{red}{the probability that Round Robin
+achieves EFX tends to one as the dispersion $\theta$ tends to zero.}
 \end{proposition}
 
 \begin{proof}
@@ -67,8 +67,8 @@ $\theta\to0$, every value $v_i(g)=\exp(\theta Z_{ig})$ tends to one, so for ever
   \aij=\frac{v_i(A_i)}{v_i(A_j)-\min_{g\in A_j}v_i(g)}\;\longrightarrow\;\frac{r}{r-1}>1 .
 \]
 Hence there is a $\theta_0>0$, which depends on the instance, such that the allocation is EFX for
-all $\theta<\theta_0$. The probability of EFX is the expectation of this indicator, which tends to
-one by convergence.
+all $\theta<\theta_0$. \textcolor{red}{The probability of EFX is the expectation of this indicator, which tends to
+one by convergence.}
 \end{proof}
 
 The proof uses only that all bundles have the same size, so the limit holds for every allocation
@@ -94,10 +94,13 @@ $\theta=0.5$ and $0.03\%$ at $\theta=1$. At $\theta=0.1$, one extra record thus 
 from $100\%$ to $0\%$. Over the whole design, the EFX rate is $0\%$ in all $180$ cells with full
 agreement and a remainder, at every level of dispersion. This, too, holds in general.
 
+
+\textcolor{red}{
 \begin{proposition}\label{prop:full-agreement}
 Suppose that all agents have the same values, that no two goods have the same value and that
 $q\geq1$. Then the Round Robin allocation is not EFX.
 \end{proposition}
+}
 
 \begin{proof}
 We compare the agent who picks first with the agent who picks last. Since all agents rank the
@@ -109,18 +112,18 @@ round. The last agent therefore still envies the first agent after the first age
 is removed, which violates EFX.
 \end{proof}
 
-With $\rho=1$, all agents have the same values, and two goods have the same value with
-probability zero. In our model, Round Robin therefore never achieves EFX under full agreement
+With $\rho=1$, \textcolor{red}{all agents have the same values, and two goods have the same value with
+probability zero.} In our model, Round Robin therefore never achieves EFX under full agreement
 with a remainder, at every level of dispersion and for every number of agents.
 
-An EFX allocation nevertheless exists in all these instances, because identical valuations always
-admit one \parencite[Thm.~4.2]{plaut2020}. It is Round Robin that fails, not the problem.
+\textcolor{red}{An EFX allocation nevertheless exists in all these instances, because identical valuations always
+admit one \parencite[Thm.~4.2]{plaut2020}. It is Round Robin that fails, not the problem.}
 
-\textcite[Thm.~3.1 and 4.1]{manurangsi2019} find a similar role of divisibility for envy-freeness
+\textcolor{red}{\textcite[Thm.~3.1 and 4.1]{manurangsi2019} find a similar role of divisibility for envy-freeness
 itself. With independent values, an envy-free allocation exists with high probability if the
 number of goods is a multiple of the number of agents, and is unlikely to exist for a range of
 numbers of goods that are far from such a multiple. In our results, divisibility decides in the
-same way whether Round Robin achieves EFX, but only when values are similar or agents fully agree.
+same way whether Round Robin achieves EFX, but only when values are similar or agents fully agree.}
 
 \subsection{Severity of Failures}\label{sec:divisibility-severity}
 
@@ -128,8 +131,7 @@ The EFX rate counts how often Round Robin fails, but not by how much. Figure~\re
 therefore shows, for every remainder $q$, the share of instances whose allocation is at least
 $\alpha$-EFX, that is, for which $\astar\geq\alpha$. Each curve ends at $\alpha=1$ in the EFX
 rate of Figure~\ref{fig:divisibility}. The earlier a curve drops below $1$ and the lower it runs,
-the more severe are the failures. The filled point on each curve marks the $5\%$ quantile and the
-open point the median of $\astar$ among the instances that are not EFX.
+the more severe are the failures.
 
 \begin{figure}[H]
   \centering
@@ -146,10 +148,10 @@ At $\theta=1$, the four curves lie close together and rise slightly with the rem
 median of $\astar$ among the instances that are not EFX is $0.60$, $0.63$, $0.65$ and $0.67$ for
 $q=0$ to $3$, and the conditional $5\%$ quantile is $0.23$, $0.25$, $0.26$ and $0.28$. A missing
 good to divide evenly therefore does not make failures more severe at the reference dispersion.
-At $\theta=0.1$, by contrast, failures without divisibility are frequent but narrow: between
+\textcolor{red}{At $\theta=0.1$, by contrast, failures without divisibility are frequent but narrow: between
 $40\%$ and $53\%$ of the instances fail for $q=1$ to $3$, yet the median of the failures lies
 between $0.97$ and $0.98$ and the conditional $5\%$ quantile between $0.92$ and $0.93$, so even
-the worst failures miss EFX by less than ten percent.
+the worst failures miss EFX by less than ten percent.}
 
 When the goods are worth roughly the same, Round Robin should therefore be used with a number of
 goods that can be divided evenly among the people, and under full agreement it should never be

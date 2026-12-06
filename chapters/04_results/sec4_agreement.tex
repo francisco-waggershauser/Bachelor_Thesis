@@ -4,16 +4,15 @@
 %% of full agreement without divisibility is already in Section 4.1. Survival curves show that
 %% failures also become more severe.
 
-Agreement describes how similarly the agents rank the goods. Two children who both want the same
-records first agree strongly; children with different tastes agree little. In our model, agreement
-is the parameter $\rho$. We vary it over its five levels, $\rho=0$, $0.25$, $0.5$, $0.75$ and $1$,
+Agreement describes how similarly the agents rank the goods. \textcolor{red}{Two children who both want the same
+records first agree strongly; children with different tastes agree little.} We vary it over its five levels, $\rho=0$, $0.25$, $0.5$, $0.75$ and $1$,
 and keep everything else at the reference cell: $n=4$ agents, $m=12$ goods and dispersion
 $\theta=1$.
 
 \subsection{EFX Rate}\label{sec:agreement-rate}
 
-As Figure~\ref{fig:agreement} shows, Round Robin achieves EFX less often in a world with more
-agreement. Without agreement, $74.1\%$ of the instances are EFX. The EFX rate falls to $51.5\%$
+\textcolor{red}{As Figure~\ref{fig:agreement} shows, Round Robin achieves EFX less often in a world with more
+agreement.} Without agreement, $74.1\%$ of the instances are EFX. The EFX rate falls to $51.5\%$
 at $\rho=0.25$, to $29.3\%$ at $\rho=0.5$ and to $10.9\%$ at $\rho=0.75$. Under full agreement it
 is $0.03\%$, which are $6$ of $20{,}000$ instances. The decline is steep from the start: each of
 the first two steps costs about $22$ percentage points, and at $\rho=0.5$ the EFX rate is already
@@ -39,7 +38,7 @@ courses with $q=0$ and $\theta=0.1$. There the EFX rate equals $1$ at every leve
 it cannot fall (Proposition~\ref{prop:theta-limit}). The $252$ courses are not independent
 confirmations, since all cells share the same random seeds (Section~\ref{sec:design}).
 
-Under full agreement without divisibility, Round Robin never achieves EFX
+Under full agreement $\rho = 1$ without divisibility, Round Robin never achieves EFX
 (Proposition~\ref{prop:full-agreement}). The reference cell is divisible, so this result does not
 apply to it, and the six EFX instances at $\rho=1$ show that failure is not certain there. For
 divisible cells under full agreement, the EFX rate depends on dispersion
@@ -69,7 +68,7 @@ instance fails, and most failures are moderate.
 
 Very severe failures remain rare at every level. The share of instances with $\astar<0.2$ rises
 from $0.3\%$ without agreement to $7.2\%$ under full agreement. This is why the conditional
-$5\%$ quantile, the filled point on each curve, moves only modestly: it is $0.32$, $0.27$, $0.23$,
+$5\%$ quantile, falls only modestly: it is $0.32$, $0.27$, $0.23$,
 $0.21$ and $0.18$ for the five levels. Read alone, it would understate how much the failures
 worsen. The curves show otherwise. The median of $\astar$ among the instances that are not EFX
 falls from $0.74$ to $0.68$, $0.60$, $0.54$ and $0.44$. In a world with more agreement, Round Robin
