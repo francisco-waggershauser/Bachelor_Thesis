@@ -31,7 +31,8 @@ $\theta=1$ and $23.0\%$ at $\theta=1.5$, with $15{,}407$ failures at the last le
   \includegraphics{fig42_dispersion_rate.pdf}
   \caption{EFX rate of Round Robin against dispersion $\theta$, for $n=4$ agents and agreement $\rho=0.5$.
   Solid line: $m=12$ goods (reference cell, $q=0$). Dashed line: $m=13$ goods ($q=1$). Each
-  point rests on $R=20{,}000$ instances. The lines between the points are for illustration only.}
+  point rests on $R=20{,}000$ instances. \textcolor{red}{Exact values appear in
+  Table~\ref{tab:full-gini}.} The lines between the points are for illustration only.}
   \label{fig:dispersion}
 \end{figure}
 
@@ -67,8 +68,7 @@ all six levels of dispersion.
 This decline extends across the rest of the design. Excluding the two cases in which the EFX rate
 cannot vary with dispersion, namely $m=n+1$ (Proposition~\ref{prop:mn1}) and $\rho=1$ with $q>0$
 (Proposition~\ref{prop:full-agreement}), leaves $164$ courses over the six levels of $\theta$. In
-$144$ of them, the EFX rate falls at every step (Tables~\ref{tab:full-gini}
-and~\ref{tab:full-spearman}). The $20$ exceptions are minor. Three courses at $\rho=1$ and $q=0$
+$144$ of them, the EFX rate falls at every step. The $20$ exceptions are minor. Three courses at $\rho=1$ and $q=0$
 already hit $0\%$ before $\theta=1.5$ and stay there. Fifteen fail to fall only at the first step,
 from $\theta=0.1$ to $\theta=0.25$, staying flat or rising by at most $0.24$ percentage points.
 The last two courses, with $n=2$ agents and $m=5$ or $m=7$ goods, stay nearly constant across all
