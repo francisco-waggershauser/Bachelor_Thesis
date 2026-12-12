@@ -18,14 +18,12 @@ design the rate spans the entire range from $0\%$ to $100\%$. Beneath this sprea
 structure governed by two forces: how closely values are spaced, which also determines whether
 divisibility matters, and how strongly preferences overlap across the group. Both forces shape not
 only how often Round Robin misses EFX, but also how far its failing allocations fall short. Placing
-Round Robin between two simple benchmarks gives these rates practical meaning. Across almost the
-entire design, taking turns stands far ahead of dividing the goods randomly into equal piles. Only
-when everyone agrees and an incomplete round remains does the fixed picking order become a
-systematic weakness, where reversing the order of the last round offers an equally simple remedy
-that never performs worse than standard Round Robin in our design.
-
-Table~\ref{tab:decision} translates these results into a decision guide for people who divide
-indivisible goods by hand.
+Round Robin between two simple benchmarks turns these patterns into concrete advice for dividing
+indivisible goods by hand (Table~\ref{tab:decision}). Across almost the entire design, taking turns
+stands far ahead of dividing the goods randomly into equal piles. Only when everyone agrees and an
+incomplete round remains does the fixed picking order become a systematic weakness, where reversing
+the order of the last round offers an equally simple remedy that never performs worse than standard
+Round Robin in our design.
 
 \begin{table}[ht]
   \centering
