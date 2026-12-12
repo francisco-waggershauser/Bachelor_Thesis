@@ -28,11 +28,11 @@ which students choose one course at a time and the order of choosing reverses in
 The second question has no single answer, because fairness can be understood in several ways, for
 instance through the maximin share \parencite[p.~1064]{budish2011} or the Nash welfare
 \parencite{caragiannis2019}. Another family of fairness notions is based on envy, and it is the
-one at the centre of this thesis: does any child prefer a sibling's allocation to their own? The most demanding notion of this kind is envy-freeness, which requires that no child does. With indivisible goods, this notion often cannot be
+one at the centre of this thesis: does any child prefer a sibling's \textcolor{red}{bundle} to their own? The most demanding notion of this kind is envy-freeness, which requires that no child does. With indivisible goods, this notion often cannot be
 satisfied. If the collection consisted of a single rare record, three of the four children would envy the
 one who receives it. The literature therefore introduced weaker notions. Round Robin always satisfies one of
 them, envy-freeness up to one good (EF1): if a child envies a sibling, the envy disappears once the
-record that this child likes best is removed from the sibling's allocation
+record that this child likes best is removed from the sibling's \textcolor{red}{bundle}
 \parencite{caragiannis2019,amanatidis2023survey}. A stronger notion requires that the envy
 disappears whichever single record is removed, even the one the envious child cares least about.
 This notion is called envy-freeness up to any good (EFX). Whether an EFX allocation always exists
@@ -50,7 +50,7 @@ whether taking turns is good enough to reach EFX.
 
 Theory does not answer this question. Round Robin guarantees EF1, but not EFX, and not even an
 approximation of it: in some situations, the envy that remains after removing the least valued good
-is arbitrarily large compared with the value of the envious child's own allocation. Since the worst case can be arbitrarily bad, it says nothing about how
+is arbitrarily large compared with the value of the envious child's own \textcolor{red}{bundle}. Since the worst case can be arbitrarily bad, it says nothing about how
 Round Robin performs in a typical situation. Only an analysis of the average case can tell whether
 taking turns is good enough.
 
@@ -68,8 +68,9 @@ typical case of turn-taking procedures as a direction for future research. For s
 similar tastes, we found no study of how often Round Robin achieves EFX, nor of how far it misses
 EFX when it fails.
 
-This thesis therefore asks: \emph{how often does Round Robin achieve EFX?} We answer this question
-with a simulation-based average-case analysis.
+This thesis therefore asks: \textcolor{red}{\emph{when does Round Robin achieve EFX?} We answer this
+question with a simulation-based average-case analysis, measuring both how often Round Robin
+achieves EFX and how far it misses EFX when it fails.}
 
 Chapter~\ref{ch:background} defines EF1 and EFX, explains why Round Robin achieves the first but
 not the second, and summarises where EFX allocations are known to exist. Chapter~\ref{ch:model}
