@@ -36,34 +36,43 @@ indivisible goods by hand.
   $R=20{,}000$ instances per cell.}
   \label{tab:decision}
   \small
-  \begin{tabular}{p{4.3cm}p{5.6cm}p{2.2cm}l}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}p{4.0cm}p{5.6cm}p{2.3cm}l@{}}
     \toprule
     Situation & Recommendation & Status & Section \\
     \midrule
     At most two goods per person, distinct favourite goods
       & Use Round Robin, as EFX is guaranteed
       & proven & \ref{sec:bundlesize} \\
+    \addlinespace[6pt]
     Similar values, number of goods divisible
       & Round Robin, or any split into equal bundle sizes, is almost always EFX
       & proven (limit), measured & \ref{sec:divisibility-rate} \\
+    \addlinespace[6pt]
     Similar values, number of goods not divisible
       & Round Robin beats a random split, but misses EFX often and narrowly
       & measured & \ref{sec:divisibility}, \ref{sec:random} \\
+    \addlinespace[6pt]
     Strongly differing values
       & Divisibility no longer matters. Round Robin fails more often and more deeply
       & measured & \ref{sec:divisibility}, \ref{sec:dispersion} \\
+    \addlinespace[6pt]
     Little to moderate agreement
       & Use Round Robin, as it stands far ahead of a random split
       & measured & \ref{sec:agreement}, \ref{sec:random} \\
+    \addlinespace[6pt]
     Strong agreement
       & Expect Round Robin to fail frequently and by a clear margin
       & measured & \ref{sec:agreement} \\
+    \addlinespace[6pt]
     Full agreement, number of goods not divisible
       & Avoid plain Round Robin and reverse the last round, which helps substantially with few goods per person or similar values
       & proven (Round Robin), measured (remedy) & \ref{sec:divisibility-rate}, \ref{sec:reversed} \\
+    \addlinespace[6pt]
     More goods per person
       & Raises the EFX rate and softens failures, unless agreement is strong
       & measured & \ref{sec:goods} \\
+    \addlinespace[6pt]
     More people, same goods per person
       & EFX becomes rarer, and with agreement failures also become deeper
       & measured & \ref{sec:agents} \\
