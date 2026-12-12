@@ -1,5 +1,11 @@
-\chapter{Proofs}\label{app:proofs}
-%% FUNCTION: Contains short derivations that would interrupt the argument in the main text.
+\chapter{Properties of the Sampling Model}\label{app:proofs}
+%% FUNCTION: Collects the distributional properties of the sampling model from Section 3.1 and
+%% translates the parameter levels of rho and theta into Spearman rank correlations and Gini
+%% coefficients.
+
+This appendix collects the distributional properties of the sampling model introduced in
+Section~\ref{sec:instances} and translates our parameter levels into Spearman rank correlations and
+Gini coefficients.
 
 \begin{lemma}\label{lem:scores}
 For every agent $i$ and good $g$, $\Var(\Zig)=1$. For agents $i\neq j$,
@@ -27,9 +33,11 @@ $\frac{6}{\pi}\arcsin(\rho/2)$. The Gini coefficient of $v_i(g)$ is $2\Phi(\thet
 where $\Phi$ denotes the standard normal distribution function.
 \end{lemma}
 
-The Spearman formula follows from the bivariate normal case of
-\textcite{kruskal1958}. The Gini formula for a lognormal distribution is classical
-\parencite{aitchison1957}. Both formulas agree with $400{,}000$ simulated draws up to $0.001$.
+Since the exponential transformation $v_i(g)=\exp(\theta\,\Zig)$ is strictly increasing, the pair
+$(v_i(g),v_j(g))$ has the same rank correlation as the bivariate normal pair $(\Zig,Z_{jg})$. The
+Spearman formula then follows from the bivariate normal case of \textcite{kruskal1958}. The Gini
+formula for a lognormal distribution is classical \parencite{aitchison1957}. Both formulas agree
+with $400{,}000$ simulated draws up to $0.001$.
 
 \begin{table}[ht]
   \centering
