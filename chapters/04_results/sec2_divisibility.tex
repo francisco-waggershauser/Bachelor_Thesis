@@ -130,8 +130,9 @@ threshold. To compare severity among failures alone, we use the two conditional 
   \centering
   \includegraphics{fig44_divisibility_survival.pdf}
   \caption{Share of instances with $\astar\geq\alpha$ under Round Robin, one curve per remainder $q$, for
-  $n=4$ agents with $r=3$ goods per agent ($m=12$ to $15$), agreement $\rho=0.5$ and dispersion
-  $\theta=1$. Each curve rests on $R=20{,}000$ instances. The filled point on each curve marks
+  $n=4$ agents with $r=3$ goods per agent ($m=12$ to $15$) and agreement $\rho=0.5$. Left:
+  dispersion $\theta=1$. Right: $\theta=0.1$, where the curve for $q=0$ is grey because no instance
+  fails. Each curve rests on $R=20{,}000$ instances. The filled point on each curve marks
   the $5\%$ quantile and the open point the median of $\astar$ among the instances that are not
   EFX.}
   \label{fig:divisibility-survival}
@@ -140,30 +141,40 @@ threshold. To compare severity among failures alone, we use the two conditional 
 At $\theta=1$, the four curves lie close together and rise slightly with the remainder. The
 median of $\astar$ among the instances that are not EFX is $0.60$, $0.63$, $0.65$ and $0.67$ for
 $q=0$ to $3$, and the conditional $5\%$ quantile is $0.23$, $0.25$, $0.26$ and $0.28$. Failures thus become slightly milder in this comparison.
-At $\theta=0.1$, by contrast, failures without divisibility are frequent but narrow: between
+At $\theta=0.1$ (right panel of Figure~\ref{fig:divisibility-survival}), by contrast, failures without divisibility are frequent but narrow: between
 $40\%$ and $53\%$ of the instances fail for $q=1$ to $3$, yet the median of the failures lies
 between $0.97$ and $0.98$ and the conditional $5\%$ quantile between $0.92$ and $0.93$. \reviewnote{Das bedingte Quantil beschreibt etwa 95 Prozent der Fehlschläge oberhalb der Schwelle, nicht das Minimum.}%
 Thus about $95\%$ of failures still reach at least $0.92$-EFX in each of these cells.
 
-\reviewnote{Neue Folgerung: Selbst wenn exaktes EFX unmöglich ist, kann der Abstand beliebig klein werden. Bitte Beweis und Einordnung prüfen.}%
-{\reviewcolour
-\begin{corollary}\label{cor:severity-limit}
-Fix the scores $\Zig$ and any allocation in which bundle sizes differ by at most one.
-Then $\astar\to1$ as $\theta\to0^+$, whether or not the goods divide evenly.
-\end{corollary}
+Why are failures at $\theta=0.1$ so narrow? The limit argument behind
+Proposition~\ref{prop:theta-limit} already contains the answer once we ask how close an allocation
+comes to EFX rather than whether it is exact.
+
+\begin{proposition}\label{prop:severity-limit}
+Fix the scores $\Zig$ and any allocation in which bundle sizes differ by at most one. Then
+$\astar\to1$ as $\theta\to0^+$, whether or not the goods divide evenly.
+\end{proposition}
+
 \begin{proof}
-Each good's value tends to one. For every pair with $|A_j|\geq2$,
+As $\theta\to0$, every value $v_i(g)=\exp(\theta\Zig)$ tends to one. For every pair of agents
+$i\neq j$ with $|A_j|\geq2$,
 \[
-  \aij \longrightarrow \frac{|A_i|}{|A_j|-1}\geq1,
+  \aij\;\longrightarrow\;\frac{|A_i|}{|A_j|-1}\;\geq\;1,
 \]
-since $|A_i|\geq |A_j|-1$. A bundle of one good imposes no constraint.
-The minimum of finitely many ratios, capped at one, therefore tends to one.
+since bundle sizes differ by at most one and hence $|A_i|\geq|A_j|-1$. Pairs with $|A_j|=1$ do
+not enter $\astar$. The minimum of finitely many ratios, capped at one, therefore tends to one.
 \end{proof}
-By Lemma~\ref{lem:thetainv}, Round Robin keeps the allocation fixed as dispersion
-changes. Consider the children who agree on a strict ranking and assign identical
-values to thirteen records. For every positive dispersion, the last child still
-prefers the first child's bundle after its worst record is removed
-(Proposition~\ref{prop:full-agreement}). Yet the two bundles being compared now
-contain three records each. As their values approach one, the relative shortfall
-vanishes. Round Robin can therefore miss EFX with certainty and still come
-arbitrarily close to it.}
+
+Since this holds for every draw, the share of instances with $\astar\geq\alpha$ tends to one for
+every $\alpha<1$. The proposition thus explains the direction of the right panel of
+Figure~\ref{fig:divisibility-survival}. It does not explain the particular values at
+$\theta=0.1$, because the convergence has no uniform rate.
+
+By Lemma~\ref{lem:thetainv}, Round Robin keeps its allocation fixed as dispersion changes, so the
+proposition applies to it. Consider four children who value thirteen records identically and rank
+them strictly. The first child receives four records and the last child three. By
+Proposition~\ref{prop:full-agreement}, the last child envies the first child's bundle even after
+its least valued record is removed, for every $\theta>0$. Yet after this removal, both bundles
+contain three records. As all values approach one, the remaining envy becomes arbitrarily small
+relative to the last child's bundle. Round Robin can therefore miss EFX with certainty and still
+come arbitrarily close to it.
