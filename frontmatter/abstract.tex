@@ -9,16 +9,15 @@ good (EF1), yet offers no approximation guarantee for the stronger notion of env
 any good (EFX) in the worst case. This thesis asks when Round Robin achieves EFX in
 the average case, measuring both how often it succeeds and how far it misses EFX when it fails. We simulate $20{,}000$ instances in each of
 $1{,}260$ scenarios covering two to five agents, up to four goods per agent, and lognormal
-valuations across five levels of agreement and six levels of dispersion. Varying one condition at a
-time around a reference setting of four agents and twelve goods at moderate agreement and clear
-value differences, Round Robin achieves EFX in $29.3\%$ of the instances. EFX becomes more frequent
-when agents agree little, when values are similar and the number of goods is divisible by the
-number of agents, or when every agent receives more goods. It becomes rarer, and failures grow
-deeper, when agents agree strongly, values differ greatly, or more agents take part. Four
-theoretical results delimit these patterns, including that Round Robin is always EFX when every
-agent receives at most two goods and all favourite goods differ, and never EFX under identical
-valuations when the number of goods is not divisible by the number of agents. Compared with a
-random allocation of equal bundle sizes, Round Robin stands far ahead unless agents agree strongly,
-and reversing the order of the last round removes its systematic failure under identical
-valuations. Overall, the average-case analysis identifies clear conditions under which taking turns
-can be relied on for fair divisions by hand.
+valuations across five levels of agreement and six levels of dispersion. \reviewnote{Die 29,3 Prozent beziehen sich nur auf die Referenzzelle. Die Variante bleibt ein Vergleich für die feste Reihenfolge.}%
+\rev{In the reference setting of four agents and twelve goods with moderate agreement and
+clear value differences, Round Robin achieves EFX in $29.3\%$ of instances. Across the design,
+its EFX rate generally rises with more goods per agent and falls with stronger agreement,
+greater dispersion or more agents. When values are nearly equal, divisibility is crucial for
+exact EFX. If agents value the goods identically and there are no ties, Round Robin
+always misses EFX with an incomplete last round. Yet even then its approximation factor approaches one as
+dispersion vanishes. Round Robin matches or beats a balanced random allocation in every
+simulated cell with low to moderate agreement. Reversing only the last round raises the
+observed EFX rate in $1{,}191$ of the $1{,}260$ cells and lowers it in none. This comparison
+shows how much the fixed order can cost without implying that the change benefits every
+individual instance.}

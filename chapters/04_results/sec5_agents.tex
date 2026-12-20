@@ -14,28 +14,28 @@ $\theta=1$.
 \subsection{EFX Rate}\label{sec:agents-rate}
 
 As Figure~\ref{fig:agents} shows, Round Robin achieves EFX less often when more agents share, even
-though every agent receives the same number of goods. With two agents, the EFX rate is $68.7\%$,
-with $6{,}256$ failures among $R=20{,}000$ instances. It falls to $45.9\%$ with three agents,
-$29.3\%$ with four and $18.8\%$ with five, where $16{,}231$ instances fail. Each additional agent
-costs about a third of the remaining EFX rate. A natural reading is that the number of pairs who
-might envy each other grows quickly, from one pair with two agents to ten pairs with five.
+though every agent receives the same number of goods. \reviewnote{Die EFX-Rate gilt für die ganze Allokation. Mehr potenzielle Verletzungen bedeuten nicht automatisch mehr Risiko pro Vergleich.}%
+\rev{The EFX rate falls from $68.7\%$ for two agents to $45.9\%$, $29.3\%$
+and $18.8\%$ for three, four and five agents. Only later pickers can envy earlier
+ones (Proposition~\ref{prop:rrEF1}). The number of possible directions of envy
+therefore grows from one to ten, since there are $n(n-1)/2$ such comparisons.
+A single violation suffices for the whole allocation to fail. The decline in the
+EFX rate need not mean that any particular comparison becomes more likely to fail.}
 
 \begin{figure}[H]
   \centering
   \includegraphics{fig45_agents_rate.pdf}
   \caption{EFX rate of Round Robin against the number of agents $n$, with $m=3n$ goods ($r=3$, $q=0$),
   agreement $\rho=0.5$ and dispersion $\theta=1$. Each point rests on $R=20{,}000$ instances.
-  Exact values appear in Tables~\ref{tab:full-gini}
+  \rev{Rounded rates} appear in Tables~\ref{tab:full-gini}
   and~\ref{tab:full-spearman}. The line between the points is for illustration only.}
   \label{fig:agents}
 \end{figure}
 
-Outside the two boundary regimes of Section~\ref{sec:divisibility}, where the EFX rate is pinned
-at $100\%$ for $q=0$ and $\theta=0.1$ or at $0\%$ for $\rho=1$ and $q>0$, the EFX rate falls with
-$n$ across virtually the entire design. Of the $147$ non-pinned courses that can be followed over
-$n=2$ to $5$ at a fixed remainder and a fixed number of goods per agent, the EFX rate falls
-strictly at every step in $140$. The
-seven exceptions are all cases where the rate cannot fall strictly at every step. At $\rho=0$,
+\rev{As in Section~\ref{sec:goods-rate}, we set aside the observed $100\%$ courses
+at $q=0$, $\theta=0.1$ and the proven zero rates at $\rho=1$, $q>0$. Holding $r$
+and $q$ fixed, we can follow $147$ remaining courses from $n=2$ to $5$. The EFX
+rate falls strictly at each step in $140$ of them.} At $\rho=0$,
 $q=1$, $r=3$ and $\theta\leq0.25$ (two courses), it stays flat at around $90\%$. The other five
 courses either hit $0\%$ before $n=5$ under full agreement and remain at zero, or stay virtually
 flat just below $100\%$. The decline also steepens with agreement. With $q=0$, $r=3$ and
@@ -48,14 +48,13 @@ $\rho=0.75$, from $50.6\%$ to $4.7\%$.
 Survival curves for two to five agents show that more agents also deepen failures when there is
 agreement (Figure~\ref{fig:agents-survival}). A curve for more agents never lies noticeably above a
 curve for fewer agents. The curves spread out downward as $n$ grows. Among the instances that
-fail, the picture is split: In the reference world ($\rho=0.5$), the conditional $5\%$ quantile
+fail, \rev{the picture is split. In} the reference world ($\rho=0.5$), the conditional $5\%$ quantile
 stays flat at $0.23$ for every number of agents, while the median of $\astar$ among the instances
 that are not EFX falls from $0.66$ with two agents to $0.64$, $0.60$ and $0.58$. Whether this
 happens depends on agreement. Under independent rankings at the same dispersion, the median of the
 failures does not fall but stays between $0.72$ and $0.74$. At $\rho=0.75$, the median falls from
-$0.64$ to $0.50$. In our data, more agents therefore make failures more frequent everywhere, and
-in a world with agreement they also make them deeper. The conditional $5\%$ quantile alone would
-have hidden the second part.
+$0.64$ to $0.50$. \rev{In the reference comparison, more agents thus reduce the median
+among failures even though the lower quantile barely changes.}
 
 \begin{figure}[H]
   \centering
@@ -67,7 +66,6 @@ have hidden the second part.
   \label{fig:agents-survival}
 \end{figure}
 
-The more people take part, the less Round Robin can be relied on for EFX, even when everyone picks
-equally often, and in a world where people agree, failures also become deeper. So far we have
-judged Round Robin on its own. The next chapter compares it with what people would do without any
-procedure.
+\rev{A lower EFX rate tells us that the entire group less often meets the criterion.
+It does not tell us whether the fixed picking order is responsible. To examine
+that question, we compare Round Robin with two other ways to divide the same goods.}

@@ -1,5 +1,10 @@
 \documentclass[paper=a4, fontsize=11pt, toc=listof, toc=bib, open=any, twoside=false, onehalfspacing, titlepage=firstiscover, headings=normal]{scrbook}
 
+% Review: change \reviewtrue to \reviewfalse to hide both red text and PDF notes.
+% For a separate clean build use: pdflatex '\def\CleanCopy{1}\input{main.tex}'
+\newif\ifreview
+\reviewtrue
+\ifdefined\CleanCopy\reviewfalse\fi
 \input{preamble}
 \input{notation}
 

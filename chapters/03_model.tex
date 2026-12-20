@@ -4,8 +4,7 @@
 %% evaluation, and finally the design grid with the reference cell.
 %% Random allocation and other picking sequences are introduced in Chapter 5, not here.
 
-Section~\ref{sec:rrEF1} showed that the worst case says nothing about how well Round Robin
-approximates EFX. We therefore measure the typical case. We draw many instances from a family of
+\rev{The worst case does not tell us how often Round Robin misses EFX.} We draw many instances from a family of
 distributions, let Round Robin allocate the goods in each of them and record how close each
 allocation comes to EFX.
 
@@ -80,8 +79,7 @@ of instances in which Round Robin is EFX. We follow the steps with the father wh
 records to his four children.
 
 \paragraph{Step 1: Fix a cell.}
-The first two steps bring together what the previous sections defined, the agents and goods of
-Section~\ref{sec:setting} and the values of Section~\ref{sec:instances}. A \textit{cell}
+A \textit{cell}
 $X=(n,m,\rho,\theta)$ fixes the number of agents, the number of goods, the agreement and the
 dispersion. It describes a kind of situation, not a concrete one. Our example is the cell with
 $n=4$, $m=12$, $\rho=0.5$ and $\theta=1$: four children, twelve records, tastes that are partly
@@ -96,8 +94,7 @@ family, in which we know how much each child values each record. A second draw f
 gives a family with different tastes.
 
 \paragraph{Step 3: Allocate.}
-This step answers the first question of the introduction, how to divide, within our model. Round
-Robin receives only $V$ and returns an allocation $A$ (Section~\ref{sec:setting}). It does not
+\rev{Round Robin takes $V$ as input and returns an allocation $A$.} It does not
 know $\rho$ or $\theta$. The children pick in the order $1,2,3,4$, and each takes the remaining
 record they value most, until all twelve records are gone. Since every agent simply takes their
 most valuable remaining good, Round Robin only uses how each agent ranks the goods.
@@ -114,15 +111,19 @@ $v_i(g)=\exp(\theta\Zig)$. Since the transformation is strictly increasing
 $\theta$ is. Hence every pick, and with it the whole allocation, is the same for every $\theta$.
 \end{proof}
 
-Dispersion therefore changes how a fixed allocation is evaluated, never the allocation itself.
+\reviewnote{Der Unterschied zwischen Rangfolge und Wertabstand erklärt, warum der Versuch mit identischen Picks informativ ist.}%
+\rev{Round Robin is ordinal: the rankings determine who gets which records. EFX is
+cardinal: it compares sums of values. Two families with exactly the same rankings can
+therefore divide the records in exactly the same way and still disagree on whether the
+division is EFX.}
 Since the agents are exchangeable in our model, letting agent $1$ pick first is no restriction.
 In step~3 of our simulation, Round Robin can be replaced by another allocation mechanism on the
 same drawn values. Chapter~\ref{ch:random} does exactly that and compares the resulting
 allocations with Round Robin.
 
 \paragraph{Step 4: Evaluate.}
-This step answers the second question, whether the result is fair. For every pair of agents, we
-compute $\aij$ and from these the target quantity $\astar$ (Section~\ref{sec:notions}). It equals
+\rev{We evaluate the allocation using the pairwise ratios $\aij$ for bundles with at least
+two goods and compute $\astar$ as in Section~\ref{sec:notions}.} It equals
 $1$ exactly when the allocation is EFX, and otherwise it measures how far the allocation misses
 EFX. In the example, $\astar=0.6$ means that some child values their own bundle at only $60\%$
 of what a sibling's bundle is worth to them, even after the record they value least has been
@@ -143,8 +144,8 @@ $\Survhat(\alpha)$ is the share of instances whose allocation is $\alpha$-EFX, t
 at least as close to EFX as $\alpha$. The curve starts at $1$, because every instance has
 $\astar>0$, and it never rises as $\alpha$ grows. Its value at $\alpha=1$ is the \textit{EFX
 rate}, the share of instances in which Round Robin is EFX. It estimates how often Round Robin
-achieves EFX in this cell. Its standard error $\sqrt{\Survhat(1)(1-\Survhat(1))/R}$ is at most
-$0.0036$, reached at an EFX rate of $0.5$. Halving this error would require four times as many
+achieves EFX in this cell. \rev{The estimated standard error is $\sqrt{\Survhat(1)(1-\Survhat(1))/R}$.
+It is largest at an EFX rate of $0.5$, where it is about $0.0035$.} Halving this error would require four times as many
 instances.
 
 The EFX rate shows how often Round Robin fails, but not by how much. Two further numbers therefore
@@ -174,9 +175,7 @@ Steps 1 to 5 produce one survival curve and one EFX rate for a single cell. To s
 conditions Round Robin achieves EFX, we repeat them across a grid of cells.
 
 \paragraph{Simulation grid.}
-Our model accepts any number of agents and goods and any levels of agreement and dispersion. We
-restrict the design to small groups, because these are the groups that divide by hand:
-$n\in\{2,3,4,5\}$ agents with $m=n+1,\dots,4n$ goods, so that every agent receives at most four
+\rev{We focus on small groups that could divide goods by hand: $n\in\{2,3,4,5\}$} agents with $m=n+1,\dots,4n$ goods, so that every agent receives at most four
 goods. Agreement takes the five levels and dispersion the six levels from Table~\ref{tab:axes}.
 The four group sizes yield $6+9+12+15=42$ pairs $(n,m)$, giving $42\times5\times6=1{,}260$ cells
 in total. At $20{,}000$ instances per cell, the simulation covers $25.2$ million instances.
@@ -187,15 +186,14 @@ father leaves $m=12$ records to his $n=4$ children, every child receives $r=3$ r
 left over ($q=0$), and the values are drawn with agreement $\rho=0.5$ and dispersion $\theta=1$.
 We chose this cell for three reasons. Both $\rho$ and $\theta$ lie inside the range of the design,
 so each can move in either direction. All bundles have the same size, so divisibility plays no role
-unless we vary it. Finally, the cell lies in the region where EFX existence is open, yet every
-drawn instance in our design admits an EFX allocation (Section~\ref{sec:existence}).
+unless we vary it. \rev{Finally, the general existence results in Table~\ref{tab:existence}
+do not guarantee EFX for arbitrary valuations in this setting.}
 
 Each section of Chapter~\ref{ch:results} starts from this reference cell and varies one quantity
 while keeping the others fixed. For agreement and dispersion, this is straightforward. For the
 numbers of agents and goods, it is not, because they are tied by $m=rn+q$: more goods change the
 number of full rounds, the remainder, or both, and more agents with the same number of goods
-change them as well. We therefore never compare cells by $m$ alone and make five separate
-comparisons:
+change them as well. \rev{We therefore distinguish five comparisons:}
 \begin{itemize}
   \item the remainder $q$ at $r=3$ (Section~\ref{sec:divisibility}),
   \item dispersion $\theta$ (Section~\ref{sec:dispersion}),
@@ -205,29 +203,40 @@ comparisons:
     number of goods (Section~\ref{sec:agents}).
 \end{itemize}
 
-Every section of Chapter~\ref{ch:results} follows the same structure. First, it plots the EFX rate
-across the varied quantity starting from the reference cell, adding further levels of a second
-quantity where the two interact. Second, it checks whether this pattern holds across the rest of
-the grid by comparing cells that differ only in the varied quantity. We call a sequence of cells
-along one quantity a \textit{course}. Third, it shows the survival curves of the cells along the
-reference comparison, with the same two markers as Figure~\ref{fig:reading}, to measure how severe
-the remaining failures are. Appendix~\ref{app:tables} lists the exact EFX rates for all $42$ pairs
+\reviewnote{Die Vergleichsreihen sind definiert, ohne den Ablauf jeder Section vorwegzunehmen. Die Tabellen sind gerundet.}%
+\rev{To check whether a pattern extends beyond the reference comparison, we follow
+the EFX rate along the same dimension elsewhere in the grid. We call each such sequence
+of cells a \textit{course}. For example, fixing $n$, $m$ and $\theta$ gives one course
+over the five levels of $\rho$. Appendix~\ref{app:tables} reports rounded EFX rates for all $42$ pairs}
 $(n,m)$ along the two reference slices $\rho=0.5$ and $\theta=1$ (Tables~\ref{tab:full-gini}
 and~\ref{tab:full-spearman}).
 
 \paragraph{Common random numbers.}
 Instance $k$ uses the same underlying draws $\Wg$ and $\etaig$ across all levels of agreement, all
-levels of dispersion and all mechanisms. Differences between two levels or two mechanisms therefore
-reflect the changed condition rather than sampling noise. Over dispersion, the pairing is even
-exact, because every instance keeps the same allocation (Lemma~\ref{lem:thetainv}). Cells with
-different numbers of agents or goods share only part of these draws. The flip side is that cells
-are not independent, so counts of courses across the grid summarise our data rather than providing
-independent confirmations.
+levels of dispersion and all mechanisms. \reviewnote{Paarung kann die Unsicherheit einer Differenz verringern. Sie beseitigt sie nicht. Die Formel verlangt keine neuen Messwerte.}%
+\rev{Let $D_k$ be the difference between two mechanisms' EFX indicators on draw $k$.
+Their observed rates differ by the mean of $D_k$, with estimated standard error
+$s_D/\sqrt{R}$, where $s_D$ is the sample standard deviation of the differences.
+Pairing reduces variance when the indicators are positively correlated but need
+not eliminate sampling uncertainty. Cells with different $n$ or $m$ share only
+some draws. Courses describe the grid, not independent replications.}
 
 \paragraph{Implementation and verification.}
-An earlier run with $R=2{,}000$ instances served only to finalise the design. All numbers reported
-in this thesis come from the main run with $R=20{,}000$ and seed $20260927$, which stores the raw
-matrix of $\aij$ values for every cell so that every result can be recomputed directly.
+An earlier run with $R=2{,}000$ instances served only to finalise the design. \reviewnote{Bitte am Originalcode ergänzen: Softwareversion, Generator, numerische EFX-Toleranz und ggf. Codeverweis.}%
+\rev{The main grid uses $R=20{,}000$ and seed $20260927$. The stored pairwise
+ratios $\aij$ allow us to recompute $\astar$ and the EFX rate for each cell.}
 Proposition~\ref{prop:rrEF1} provides an implementation check: an agent never envies an agent who
 picks later, so $\aij>1$ whenever $i<j$ and agent $j$ holds more than one good. Across all $25.2$
 million stored Round Robin allocations, this condition holds for every such pair.
+
+
+\reviewnote{45,0 Prozent gehören zur ursprünglichen Stichprobe. Bitte Suchregeln, Abbruchkriterien, Solver und Fallzahlen anhand der Protokolle ergänzen.}%
+{\reviewcolour
+\paragraph{Existence check.}
+We checked all draws with $n\geq4$, $m\geq n+4$ and $\rho<1$, including cases
+covered by the preprints in Table~\ref{tab:existence}. Round Robin achieved EFX
+in $45.0\%$ of this sample. For every other draw we found an EFX allocation
+among the other simulated outcomes, by local search starting from Round Robin,
+or by solving an integer program. We accepted a candidate only if Step~4 returned
+$\astar=1$. Together with the known results for the remaining cells, this establishes
+existence for all simulated instances, not for every possible draw.}

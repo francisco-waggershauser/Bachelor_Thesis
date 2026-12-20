@@ -1,38 +1,30 @@
 \chapter{Benchmarks for Round Robin}\label{ch:random}
-%% FUNCTION: Places Round Robin between two kitchen-table benchmarks: a balanced random allocation
-%% (dividing the goods somehow) and reversing the last round (a minimal hand-executable remedy).
-%% Shows where Round Robin is far ahead of chance, where its fixed order makes it fail EFX
-%% systematically, and how far reversing the last round closes that gap.
+%% FUNCTION: Isolate the contribution of choosing and of the fixed order.
 
-Chapter~\ref{ch:results} evaluated Round Robin on its own. Standard Round Robin is the natural
-baseline because it is the simplest and most widely studied picking sequence, yet to judge whether
-its EFX rates are good or poor in practice, we need a point of comparison. At the kitchen table,
-the realistic alternative to Round Robin is not a computer algorithm that searches for an EFX
-allocation, but either dividing the goods without any procedure or making a simple change that is
-just as easy to carry out by hand. This chapter therefore places Round Robin between two
-benchmarks. First, we compare it with a balanced random allocation, which models dividing the
-records somehow. Second, we compare it with a minimal variant of Round Robin that reverses the
-picking order in the last round.
+\reviewnote{Beide Vergleiche beantworten Fragen über Standard Round Robin. Die Variante bleibt ein Test der festen Reihenfolge, kein neues Optimierungsziel.}%
+\rev{In the reference cell, Round Robin achieves EFX in $29.3\%$ of instances.
+What does the family gain by choosing records rather than receiving them at random?
+And how much does it matter that the same child picks first in every round?
+We answer the first question by keeping bundle sizes fixed and removing choice.
+For the second, we keep the choices in all earlier rounds and reverse only the final order.}
 
-\section{Balanced Random Allocation as a Generous Benchmark}\label{sec:random}
+\section[Balanced Random Allocation]{\rev{Balanced Random Allocation}}\label{sec:random}
 
-We model dividing the goods without any procedure by the \textit{balanced random allocation}. It
-draws an allocation uniformly at random among all allocations in which every agent receives the
-same number of goods as under Round Robin, and it ignores the values entirely. In our running
-example, this corresponds to dealing the twelve records blindly into four stacks of three. Fixing
-the bundle sizes is generous towards the benchmark, because it rules out empty and very unequal
-bundles that would cause EFX to fail for that reason alone. Since it ignores the values, it does
-not guarantee EF1, whereas Round Robin always does. Both mechanisms run on the exact same drawn
-instances, so every comparison between them is paired (Section~\ref{sec:design}).
+\rev{The \textit{balanced random allocation} draws uniformly from all allocations
+that give each agent the same number of goods as standard Round Robin. For twelve
+records, this amounts to shuffling them and dealing three to each child. With
+thirteen records, the first child still gets four. The benchmark ignores preferences
+and does not guarantee EF1. We apply both procedures to the same instances
+(Section~\ref{sec:design}).}
 
-In the reference cell, Round Robin is far ahead of a random split
-(Figure~\ref{fig:random-agreement}). The balanced random allocation achieves EFX in only $0.7\%$ of
-the instances without agreement and in at most $0.5\%$ at every higher level of agreement. Round
-Robin reaches $74.1\%$ without agreement and $29.3\%$ at $\rho=0.5$. Only under full agreement does
-the order reverse, at a level close to zero: Round Robin reaches $0.03\%$ and the random
-allocation $0.19\%$. When random allocations fail, they also fail by more. Their conditional $5\%$
-quantile lies around $0.10$ at every level of agreement, compared with $0.18$ to $0.32$ for Round
-Robin.
+\rev{Figure~\ref{fig:random-agreement} varies agreement for twelve records at
+$\theta=1$. With independent rankings, Round Robin achieves EFX in $74.1\%$ of
+instances, compared with $0.7\%$ for random allocation. At $\rho=0.5$ the rate
+for Round Robin is $29.3\%$, while the random rate is at most $0.5\%$ at every
+positive level of agreement studied. Only at full agreement does the order reverse:
+$0.03\%$ for Round Robin versus $0.19\%$ for random allocation. Among failures,
+the conditional $5\%$ quantile is around $0.10$ for random allocation at each level,
+compared with $0.18$ to $0.32$ for Round Robin.}
 
 \begin{figure}[H]
   \centering
@@ -49,41 +41,35 @@ $\rho=0.75$, it still matches or outperforms the random allocation in $215$ of $
 falls behind in $37$, all of them with $q>0$ and at most four goods more than agents.
 
 As shown in Section~\ref{sec:divisibility}, equal bundle sizes and very similar values make every
-allocation EFX once dispersion is small enough (Proposition~\ref{prop:theta-limit}). Part of the
-advantage at small dispersion is therefore not specific to Round Robin. In the reference cell at
-$\theta=0.1$, the random allocation reaches $99.97\%$, almost matching Round Robin's $100\%$. The
-advantage of Round Robin appears as soon as values differ. At $\theta=0.25$, the random allocation
+allocation EFX once dispersion is small enough (Proposition~\ref{prop:theta-limit}). \rev{The high success rate at low dispersion is therefore not specific to
+Round Robin. For four agents and twelve goods at $\rho=0.5$ and $\theta=0.1$, random
+allocation reaches $99.97\%$, almost matching Round Robin's $100\%$.} At $\theta=0.25$, the random allocation
 drops to $45.1\%$, while Round Robin stays at $95.9\%$. At $\theta=0.5$, the two reach $3.3\%$ and
 $57.4\%$. Letting people choose according to their preferences is what creates this lead.
 
 \section{Where Round Robin Fails Systematically}\label{sec:random-failure}
 
-The comparison reverses systematically in one situation: under full agreement when the number of
-goods is not divisible by the number of agents. There, Round Robin fails EFX with certainty
-(Proposition~\ref{prop:full-agreement}), because the agent who picks last always envies the agent
-who picks first even after removing any good from the first agent's bundle. When everyone wants the
+\reviewnote{Für eine EFX-Verletzung genügt eine erfolglose Entfernung. Das erste Gut zu entfernen beseitigt den Neid dagegen nach der EF1-Garantie.}%
+\rev{Under full agreement with a remainder, Round Robin has zero probability
+of achieving EFX. Even after the least valuable good is removed from the first
+picker's bundle, the last picker still prefers it to their own
+(Proposition~\ref{prop:full-agreement}). Removing the first pick instead eliminates
+the envy, as required for EF1 (Proposition~\ref{prop:rrEF1}).} When everyone wants the
 same goods and values are concentrated, finding an EFX allocation is difficult even by chance, so a
 random split rarely succeeds either. Still, it achieves a higher EFX rate than Round Robin in $169$
 of the $180$ cells with $\rho=1$ and $q>0$, and ties at $0\%$ in the remaining $11$. The gap is
 largest when there are few goods: with $n=4$ agents and $m=5$ goods at $\theta=1$, the random
 allocation reaches $9.8\%$, against $0\%$ for Round Robin.
 
-This reversal highlights a structural feature of Round Robin. The very rule that puts it far ahead
-of chance in most worlds, namely letting agents pick greedily in a fixed order, works
-systematically against EFX when everyone agrees and an incomplete round leaves the first pickers
-with an extra good. Even here, however, the failure is specific to EFX rather than unfairness in
-general: Round Robin still guarantees EF1 in these cells, whereas the random allocation does not.
-Moreover, the weakness lies in Round Robin and not in the problem itself, since identical
-valuations always admit an EFX allocation \parencite[Thm.~4.2]{plaut2020}. Under full agreement
+\rev{The difficulty is that the first child receives both the most valuable
+record and an extra turn. An EFX allocation nevertheless exists for identical
+valuations \parencite[Thm.~4.2]{plaut2020}.} Under full agreement
 with divisibility, neither mechanism has a clear edge: Round Robin is behind in $35$ of $72$ cells,
-level in $8$ and ahead in $29$. Under full agreement, using Round Robin is therefore no better than
-dividing the goods at random, and without divisibility it is strictly worse.
+level in $8$ and ahead in $29$. \rev{The disadvantage of the fixed order is thus clearest with an incomplete round.}
 
-\section{Reversing the Last Round as a Simple Remedy}\label{sec:reversed}
+\section[Reversing the Last Round]{\rev{Reversing the Last Round}}\label{sec:reversed}
 
-Section~\ref{sec:random-failure} shows that Round Robin performs well until people agree too
-strongly, where an incomplete round turns its fixed picking order into a systematic weakness. A
-minimal change removes this problem directly. In the variant \textit{last round reversed}, the
+\rev{What if the children who picked last had first access to the remaining records?} In the variant \textit{last round reversed}, the
 agents pick in the order $1,\dots,n$ in every round except the last, in which the order reverses to
 $n,\dots,1$. When $q>0$, the extra goods therefore go to the agents who picked last so far. This
 follows the algorithm of \textcite[Sec.~5.1]{manurangsi2021}. For $q=0$, our variant also reverses
@@ -91,16 +77,28 @@ the last complete round, whereas theirs coincides with Round Robin. The variant 
 carry out by hand, and since every agent still picks at most once per round, it also guarantees EF1
 \parencite[Prop.~2.1]{celine2026}.
 
-Two known results explain why this change works. \textcite[Claim~5.3]{manurangsi2021} prove that
+\rev{Two guarantees apply with a remainder.} \textcite[Claim~5.3]{manurangsi2021} prove that
 under this variant, an agent with $r$ goods never violates EFX towards an agent with $r+1$ goods,
 for every valuation. For $m=n+1$, the variant gives the extra good to the agent who picked last,
 and the resulting allocation is always EFX, as shown in the proof of
 \textcite[Thm.~5.1]{amanatidis2020multiple} and noted by \textcite[p.~8]{branzei2025}.
 
-Across all $1{,}200$ cells in which not both mechanisms already reach $100\%$, reversing the last
-round achieves a higher EFX rate than Round Robin in $1{,}191$ cells, ties in $9$, and falls behind
-in none. At $m=n+1$, all $120$ cells reach $100\%$. Under full agreement with $q>0$, where Round
-Robin is always at $0\%$, the variant exceeds $0\%$ in $174$ of $180$ cells.
+\reviewnote{Aus den vorhandenen Zahlen folgt eine Untergrenze auch für vollständige Runden: 69 Gleichstände insgesamt, davon mindestens sechs mit Rest. Keine neuen Simulationswerte.}%
+\rev{Reversing the last round raises the observed EFX rate in $1{,}191$ of
+$1{,}260$ cells and lowers it in none. Both procedures reach $100\%$ in $60$ cells
+and tie in another $9$.}
+
+\rev{At $m=n+1$, the variant achieves EFX in all $120$ cells, as the guarantee
+predicts. Under full agreement with a remainder, it achieves a positive rate in
+$174$ of $180$ cells, compared with zero throughout for standard Round Robin.}
+
+\rev{The advantage extends to complete final rounds. Of the $69$ ties, at least
+six occur with a remainder: the six cells just described where both rates are zero.
+This leaves at most $63$ ties among the $360$ cells with equal bundle sizes
+($12$ pairs of $n$ and $m$, each at $30$ combinations of $\rho$ and $\theta$).
+Reversal thus improves the observed rate in at least $297$ of those $360$ cells,
+even though it changes only the order of choice, not the number of goods
+each child receives.}
 
 Figure~\ref{fig:random-full} shows, however, that reversing the last round is still no cure-all
 when everyone agrees. Its largest gains occur with few goods or similar values. For $n=4$ agents
@@ -122,16 +120,33 @@ pairs with equal bundle sizes or from an agent with $r+1$ goods envying an agent
   \label{fig:random-full}
 \end{figure}
 
-\textcite[Conclusion]{celine2026} propose examining whether worst-case comparisons of picking
-sequences carry over to the average case. Comparing Round Robin with reversing the last round is a
-first step in this direction, while a systematic comparison of further balanced picking sequences,
-such as reversing the order in every round, remains a topic for future work
-(Section~\ref{sec:outlook}).
+\Needspace{17\baselineskip}
+\reviewnote{Konstruiertes Rechenbeispiel, kein zusätzlicher Simulationswert. Die Raten ordnen Verfahren auf Zellebene, nicht jede einzelne Familie.}%
+{\reviewcolour
+\begin{example}\label{ex:reversal-loss}
+A higher EFX rate need not mean a better outcome for every family. Consider
+three children and nine records, with values listed in order from $g_1$ to $g_9$:
+\[
+  \begin{aligned}
+    v_1&=(9,8,7,6,5,4,3,2,1),\\
+    v_2&=(9,8,6,7,5,3,2,4,1),\\
+    v_3&=(7,3,9,2,8,6,1,5,4).
+  \end{aligned}
+\]
+Under either rule the first two rounds allocate $g_1,\ldots,g_6$ in that order.
+Standard Round Robin then gives children $1$, $2$ and $3$ the records $g_7$, $g_8$
+and $g_9$, respectively. They value their own bundles at $18$, $17$ and $19$.
+For each child, even the two most valuable records together are worth at most $17$.
+The allocation is therefore EFX.
 
-Taken together, these benchmarks put the EFX rates of Chapter~\ref{ch:results} into perspective.
-Even where Round Robin misses EFX in most instances, it still stands far above dividing the goods
-randomly into equal piles across almost the entire design. Where its fixed order turns into a
-systematic weakness under strong agreement without divisibility, reversing the last round is a
-natural first step that costs no extra effort, never performs worse than standard Round Robin in
-our design, and recovers substantial EFX rates whenever values are similar or only few goods are
-shared.
+In reverse order, child~3 takes $g_8$, child~2 takes $g_7$ and child~1 receives $g_9$.
+Child~2 now values their own bundle at $8+5+2=15$. After removing $g_9$ from
+child~1's bundle, child~2 still values the remaining records at $9+7=16$.
+The reversed order therefore fails EFX.
+\end{example}}
+
+\rev{If the aim is to maximise the chance of exact EFX in settings like those
+studied, the observed rates favour reversing the last round. Example~\ref{ex:reversal-loss}
+shows why this is a recommendation before the family picks, not a guarantee about
+its particular division. Nor does a higher EFX rate tell us how severe the remaining
+failures are.}

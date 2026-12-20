@@ -27,8 +27,7 @@ We assume $m>n$ throughout. With at most as many goods as agents, Round Robin gi
 most one good, and EF1 and EFX, the fairness notions of Section~\ref{sec:notions}, then hold
 trivially.
 
-A \textit{mechanism} is a rule that determines an allocation for every instance. The mechanisms we
-study let the agents choose goods one after another.
+A \textit{mechanism} is a rule that determines an allocation for every instance. \rev{In a picking sequence, the agents choose goods one after another.}
 
 \begin{definition}[{Picking sequence \parencite[p.~73]{bouveret2011}}]
 A \textit{picking sequence} is a sequence $(\sigma_1,\dots,\sigma_m)\in N^m$. In turn $k$, agent
@@ -146,14 +145,14 @@ of agents $i\neq j$, the binding good is again the one that $i$ values least, wh
 \[
   \aij \;=\; \frac{v_i(A_i)}{v_i(A_j)-\min\{v_i(g) : g\in A_j,\ v_i(g)>0\}}.
 \]
-Taking the worst pair gives our target quantity
+\reviewnote{Ein einzelnes Gut hinterlässt nach der Entfernung ein leeres Bündel. Solche Paare brauchen keinen Quotienten.}%
+\rev{Only bundles with at least two goods can leave anything to envy after a removal.
+The most demanding of these comparisons determines the approximation factor for the entire allocation:
 \[
-  \astar \;=\; \min\Big\{1,\ \min_{i\neq j}\aij\Big\}.
-\]
+  \astar=\min\Big\{1,\ \min_{\substack{i\ne j\\ |A_j|\geq2}}\aij\Big\}.
+\]}
 By construction, $\astar=1$ if and only if $A$ is EFX. The ratio $\aij$ can exceed $1$, for instance
-when $i$ does not envy $j$, but $\astar$ is capped at $1$. As noted after
-Definition~\ref{def:efx}, a comparison with a single good holds trivially. The denominator is
-then zero, $\aij$ is not defined, and such pairs do not enter the minimum. In Example~\ref{ex:ef1notefx}, child~2 values their own bundle at $6$ and
+when $i$ does not envy $j$, but $\astar$ is capped at $1$. In Example~\ref{ex:ef1notefx}, child~2 values their own bundle at $6$ and
 the bundle of child~1 without $g_3$ at $8$, so $\alpha_{21}=6/8=0.75$. Child~1 compares their
 bundle with a single record, so $\alpha_{12}$ is not defined. Hence $\astar=0.75$: the allocation
 misses EFX by a quarter.
@@ -224,15 +223,12 @@ child~2, so $\alpha_{21}=4\delta$. Child~1 envies nobody, so $\astar=4\delta$.
 
 The allocation is EF1, as Proposition~\ref{prop:rrEF1} guarantees, but as $\delta$ shrinks,
 $\astar$ tends to $0$. This mirrors the general fact that an EF1 allocation need not be
-$\alpha$-EFX for any $\alpha>0$ \parencite[Prop.~3.1]{amanatidis2018comparing}. Since $\astar$ can be
-arbitrarily small, a worst-case analysis says nothing about how close Round Robin comes to EFX in general, so
-we study the average case over a distribution of instances.
+$\alpha$-EFX for any $\alpha>0$ \parencite[Prop.~3.1]{amanatidis2018comparing}. \rev{How often such failures occur depends on the distribution of instances.}
 
 \section{Does an EFX Allocation Exist?}\label{sec:existence}
 %% FUNCTION: Answers the question that Section 2.3 raises: when Round Robin misses EFX, is this a
 %% failure of Round Robin or of the problem? Lists where the literature proves EFX existence for
-%% our design and reports that, in the region where existence is open, an EFX allocation was found
-%% for every instance we drew (measured, not proven; checks in the Befundstand, A.1).
+%% our design. Chapter 3 describes the separate numerical search.
 
 When Round Robin misses EFX, this can have two reasons: Round Robin misses an EFX allocation that
 exists, or no EFX allocation exists at all. Only in the first case does the failure say something
@@ -243,7 +239,7 @@ Table~\ref{tab:existence} lists those that cover parts of our simulation.
 
 \begin{table}[ht]
   \centering
-  \caption{Proven existence of EFX allocations and the instances of our simulation they cover.}
+  \caption{\rev{Selected EFX existence results and the cells they cover. The last two entries are preprints.}}
   \label{tab:existence}
   \small
   \begin{tabular}{p{4.2cm}p{5.2cm}p{3.8cm}}
@@ -255,25 +251,21 @@ Table~\ref{tab:existence} lists those that cover parts of our simulation.
     At most $n+3$ goods & \textcite[Thm.~3]{mahara2024general} & all with $m\leq n+3$ \\
     Identical valuations & \textcite[Thm.~4.2]{plaut2020}, for additive valuations also
       \textcite[Prop.~1]{branzei2025} & all in which all agents value the goods identically \\
+    \rev{Four agents, additive valuations} & \rev{\textcite[Thm.~1]{alkassar2026}} &
+      \rev{$n=4$, $m\leq9$} \\
+    \rev{Four extra goods, additive valuations} & \rev{\textcite{bratby2026}} &
+      \rev{$m=n+4$} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-In our simulation, existence is therefore open for four or more agents with at least four goods more
-than agents, unless all agents value
-the goods identically. This open region contains the four children of the introduction as soon as the
-collection has at least eight records and the children do not all share the same taste.
-
-Therefore, we searched for an EFX allocation in each of the instances of our
-simulation where EFX is not proven. In $45.0\%$ of them, Round Robin itself returns an EFX allocation. For every other
-instance, one of the further methods we used found an EFX allocation: the allocations of the other
-mechanisms we simulate, a local search starting from the Round Robin allocation, or an integer
-program. We accepted an allocation only if the computation of $\astar$ that we use for all results
-confirms that it is EFX.
-
-This does not prove that every instance of our model admits an EFX allocation, but none of the
-instances we drew lacks one. Every failure of Round Robin reported in this thesis is therefore a
-failure of Round Robin and not of the problem itself.
+\reviewnote{Neue Preprints getrennt ausgewiesen. Die ursprüngliche Suchstichprobe bleibt unverändert und wird in Kapitel 3 definiert.}%
+\rev{For the four children, the number of records matters. The preprint by
+\textcite[Thm.~1]{alkassar2026} covers up to nine records, including eight and nine, which
+lie beyond the bound of $n+3$ goods. A separate preprint by \textcite{bratby2026} reports
+existence for exactly $n+4$ goods, including nine goods for five agents. Neither result
+settles the case of four children and twelve records with unrestricted additive values.
+There we can still check existence for a given family by finding a single EFX allocation.}
 
 For approximate EFX, allocations that are $0.618$-EFX are known to exist and can be computed
 efficiently \parencite[Thm.~4.4]{amanatidis2020multiple}, but such algorithms are not meant to be

@@ -2,6 +2,34 @@
 %% FUNCTION: Discusses the methodological limitations that apply across all results and the open
 %% questions that follow directly from Chapters 4 and 5.
 
+\section[Interpreting the Results]{\rev{Interpreting the Results}}\label{sec:interpretation}
+
+\reviewnote{Hier laufen die drei Befunde zusammen: Was entscheidet die Rangfolge, wann zählt die Bündelgröße und warum reicht die EFX-Rate allein nicht?}%
+\rev{Suppose the four children tell us exactly how they rank the twelve records.
+We can predict who will take each record, but usually not whether the result will
+be EFX. The reason is that Round Robin uses rankings whereas EFX compares sums.
+The dispersion comparison isolates this distinction: the very same choices
+produce an observed EFX rate of $95.9\%$ at $\theta=0.25$ and $23.0\%$ at
+$\theta=1.5$ (Section~\ref{sec:dispersion-rate}).}
+
+\rev{A thirteenth record illustrates why the number of goods matters. If each
+record is worth nearly one, removing a record from a bundle of three leaves
+roughly two units of value. A child with three records then has a margin of
+roughly one. Removing a record from a bundle of four leaves roughly three units
+instead. Now a small difference in values can decide whether EFX holds.
+At $\theta=0.1$, the EFX rate falls from $100\%$ to $49.9\%$ when the thirteenth
+record is added. Yet among failures the median approximation factor is at least
+$0.97$ (Section~\ref{sec:divisibility-severity}). The rate alone makes these
+divisions look more different than their shortfalls suggest.}
+
+\rev{Agreement affects which records are still available when a child picks.
+If all children value the records identically and there are no ties, an extra
+turn for the first child combines two advantages: earlier choices and a larger
+bundle. Reversing the final round separates them. Its advantage in cells with
+equal bundle sizes shows that the order can matter even when nobody gets an
+extra record. The comparison identifies a cost of repeating the same order.
+It does not identify the best possible sequence of turns.}
+
 \section{Limitations}\label{sec:limitations}
 
 \paragraph{One family of value distributions.}
@@ -17,29 +45,28 @@ agreement. Every measured EFX rate, count and survival curve, however, could shi
 distribution, for example with heavier tails or with agents whose values differ in dispersion.
 
 \paragraph{Scope of the design.}
-Although our model accepts any number of agents and goods, we restricted the simulation to small
-groups of two to five agents with at most four goods per agent, because these are the settings in
-which people divide items by hand. Statements about larger groups or many goods per agent therefore
-rely on the asymptotic literature rather than on our data. Moreover, the agreement parameter $\rho$
+\rev{Our simulations cover two to five agents with at most four goods per agent.
+The grid is not a sample of actual divisions. A count of cells therefore cannot
+tell us how often a family will face any one setting.} Moreover, the agreement parameter $\rho$
 describes the distribution from which instances are drawn, not the realised rank correlation of a
 single family, which can vary considerably when only twelve goods are shared
 (Section~\ref{sec:instances}). Because cells share their underlying draws
 (Section~\ref{sec:design}), the counts of courses across Chapters~\ref{ch:results}
 and~\ref{ch:random} summarise how consistent a pattern is within our design rather than
 providing independent statistical confirmations. Finally, our random benchmark fixes the bundle
-sizes to match Round Robin (Section~\ref{sec:random}). An unconstrained random split would produce
-uneven bundles and perform worse, so our comparison is conservative with respect to Round Robin's
-advantage.
+sizes to match Round Robin (Section~\ref{sec:random}). \rev{It isolates the role of choice at given bundle sizes. It does not model
+negotiation, trades or how a family would actually divide its records without
+a prescribed procedure.}
 
-\paragraph{Existence in the open region.}
-For four or more agents with at least four goods more than agents and less than full agreement, it
-remains open whether an EFX allocation always exists (Section~\ref{sec:existence}). In our
-simulation, we verified by search that every drawn instance in this open region admits an EFX
-allocation, so every failure reported in Chapters~\ref{ch:results} and~\ref{ch:random} is
-unambiguously a failure of Round Robin rather than of the instance. Still, this does not settle
-existence for the distribution in general. For two and three agents, for $m\leq n+3$ goods and
-under full agreement, existence is proven, and all our conclusions hold there without this
-qualification.
+\reviewnote{Die Suche belegt die Existenz für die gezogenen Instanzen. Sie ersetzt weder einen allgemeinen Beweis noch einen unabhängigen Test des Auswertungscodes.}%
+{\reviewcolour
+\paragraph{Scope of the existence check.}
+For each simulated instance outside the established special cases, we found
+an allocation that passed the EFX check (Section~\ref{sec:design}). This allows
+us to distinguish a failure of Round Robin from a lack of feasible EFX allocations
+in our sample. The search uses the same evaluation rule as the simulation, so
+it is not an independent check of that rule. It also cannot settle existence
+for arbitrary additive valuations.}
 
 \paragraph{No strategic behaviour.}
 We assume throughout that agents pick sincerely, always taking the available good they value most.
@@ -63,19 +90,17 @@ such balanced picking sequences with respect to EFX would directly follow the av
 proposed by \textcite[Conclusion]{celine2026}.
 
 \paragraph{Theoretical explanations for measured patterns.}
-Two sharp patterns in Chapter~\ref{ch:results} remain measured without a proof. First, when the
-number of goods is divisible ($q=0$), Proposition~\ref{prop:theta-limit} proves that every fixed
-instance becomes EFX for sufficiently small dispersion, matching the $100\%$ EFX rate observed at
-$\theta=0.1$. Without divisibility ($q>0$), the same ratio approaches $r/r=1$, sitting exactly on
-the boundary. Below full agreement, the measured EFX rates at $\theta=0.1$ lie strictly between
-$0\%$ and $100\%$, for example at $49.9\%$ in the reference cell with one extra good and at most
-$94.2\%$ across all cells with a remainder (Section~\ref{sec:divisibility-rate}). Characterising the
-limit as $\theta\to 0$ whenever $q>0$ and $\rho<1$ remains open. 
+\rev{Corollary~\ref{cor:severity-limit} explains why failures become small as
+dispersion vanishes. It leaves a separate question: with a remainder and
+$\rho<1$, what fraction of allocations reach exact EFX in the limit? For
+example, with thirteen records the observed rate is $49.9\%$ at $\theta=0.1$.
+Convergence of $\astar$ to one does not determine that probability.}
 
-Second, across almost the entire
-design, adding more goods per agent raises the EFX rate, yet in all $20$ courses under full
-agreement with $q=0$ the rate falls towards $0\%$ instead (Section~\ref{sec:goods-rate}). Explaining
-why more rounds hurt Round Robin precisely when all rankings coincide remains open.
+\rev{Another question concerns the $20$ courses with full agreement, equal
+bundle sizes and $\theta>0.1$. In contrast to the usual pattern, the observed
+rate falls as each agent receives more goods (Section~\ref{sec:goods-rate}).
+The comparison covers only two to four full rounds. It would be useful to
+explain the reversal and establish whether it persists with more rounds.}
 
 \paragraph{Strategic picking and EFX existence.}
 Extending the simulation to strategic picking would show whether strategic deviations make Round

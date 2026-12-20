@@ -9,16 +9,36 @@
 \usepackage{setspace}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{needspace}
 \usepackage{booktabs}
 \usepackage{csquotes}
 \usepackage{amsmath, amsthm, amssymb}
 \usepackage{xcolor}
 \usepackage{hyperref}
 
+% Keep editorial comments in the margin of the review PDF, outside the thesis text.
+\ifreview
+  \usepackage{pdfcomment}
+  \definecolor{reviewred}{RGB}{180,15,28}
+  \newcommand{\reviewcolour}{\color{reviewred}}
+  \pdfcommentsetup{author={Review},icon=Comment,color=reviewred}
+  % pdfmargincomment removes the preceding space when placed between sentences.
+  \newcommand{\reviewnote}[1]{\ifhmode\pdfmargincomment{#1}\space\else\pdfmargincomment{#1}\fi}
+  \AtEveryBibitem{\ifkeyword{revision}{\reviewcolour}{}}
+\else
+  \newcommand{\reviewcolour}{}
+  \newcommand{\reviewnote}[1]{}
+\fi
+\DeclareRobustCommand{\rev}[1]{{\reviewcolour#1}}
+\pdfstringdefDisableCommands{\def\rev#1{#1}}
+
 \addbibresource{references.bib}
 \graphicspath{{figures/}}
 
 \setkomafont{pageheadfoot}{\scshape}
+\setlength{\headheight}{23pt}
+\setlength{\footheight}{23pt}
+\setlength{\emergencystretch}{0.5em}
 \pagestyle{scrheadings}
 \addtokomafont{disposition}{\rmfamily}
 
