@@ -13,42 +13,42 @@ dispersion stay at the reference levels, $\rho=0.5$ and $\theta=1$.
 \subsection{EFX Rate}\label{sec:goods-rate}
 
 More goods per agent raise the EFX rate of Round Robin in the reference world
-(Figure~\ref{fig:goods}). \rev{The rate rises from $21.2\%$ with two goods per agent to
-$29.3\%$ with three and $40.9\%$ with four.}
+(Figure~\ref{fig:goods}). The rate rises from $21.2\%$ with two goods per agent to
+$29.3\%$ with three and $40.9\%$ with four.
 
 \begin{figure}[H]
   \centering
   \includegraphics{fig43_goods_rate.pdf}
   \caption{EFX rate of Round Robin against the number of goods per agent $r$, for $n=4$ agents
   with $m=4r$ goods ($q=0$), agreement $\rho=0.5$ and dispersion $\theta=1$. Each point rests on
-  $R=20{,}000$ instances. \rev{Rounded rates} appear in Tables~\ref{tab:full-gini}
+  $R=20{,}000$ instances. Rounded rates appear in Tables~\ref{tab:full-gini}
   and~\ref{tab:full-spearman}. The line between the points is for illustration only.}
   \label{fig:goods}
 \end{figure}
 
 \reviewnote{Das asymptotische Resultat setzt eine nach oben und unten beschränkte Dichte auf dem Einheitsintervall voraus. Es erklärt die Lognormaldaten nicht unmittelbar.}%
-\rev{\textcite[Thm.~3.1]{manurangsi2021} prove that Round Robin achieves even
-envy-freeness with high probability as the group grows and sufficiently many goods
-are available. They assume independent draws from a distribution on $[0,1]$ with
-density bounded above and away from zero. Our lognormal values do not satisfy this
-assumption. The comparison is qualitative: at $\rho=0$, the EFX rate rises from
-$57.7\%$ to $74.1\%$ and $85.6\%$ over the three rounds considered.}
+\textcite[Thm.~3.1]{manurangsi2021} prove that in large groups, Round Robin is even envy-free
+with high probability if every agent receives enough goods. How many goods per agent are enough
+grows slowly with the number of agents. They assume independent draws from a distribution on
+$[0,1]$ with density bounded above and away from zero. Our lognormal values do not satisfy this
+assumption. The comparison is qualitative: at $\rho=0$, the EFX rate rises from $57.7\%$ with
+two goods per agent to $74.1\%$ with three and $85.6\%$ with four.
 
-\rev{We set aside courses with $q=0$ and $\theta=0.1$, where every simulated allocation
+We set aside courses with $q=0$ and $\theta=0.1$, where every simulated allocation
 is EFX, and those with $\rho=1$ and $q>0$, where EFX has probability zero
-(Proposition~\ref{prop:full-agreement}).} In $306$ of the remaining $340$ courses, the EFX rate rises with every
+(Proposition~\ref{prop:full-agreement}). In $306$ of the remaining $340$ courses, the EFX rate rises with every
 additional round. The exceptions are of
 two kinds. In $14$ courses, it dips once by at most $2.5$ percentage points before recovering. In
 the other $20$, all under full agreement with $q=0$, the EFX rate falls as the number of goods per
-agent \rev{grows over the range studied.} In our data, more goods per
+agent grows over the range studied. In our data, more goods per
 agent thus help Round Robin as long as the agents do not agree too strongly.
 
 \subsection{At Most Two Goods and Distinct Favourite Goods}\label{sec:bundlesize}
 
 \reviewnote{Die niedrige unbedingte Rate motiviert die Frage nach einer leicht erkennbaren Garantie.}%
-\rev{Two goods per agent yield the lowest rate in the reference comparison.
+Two goods per agent yield the lowest rate in the reference comparison.
 Yet in this case the children can sometimes tell before the first pick that Round
-Robin will achieve EFX. They need only name their favourite records.} We call an instance
+Robin will achieve EFX. They need only name their favourite records. We call an instance
 \textit{collision-free} if all agents have different favourite goods. Under full agreement
 ($\rho=1$), all agents have the same favourite good, so no instance is collision-free.
 
@@ -58,7 +58,7 @@ EFX towards an agent who receives at most two goods.
 \end{proposition}
 
 \begin{proof}
-Let $i$ and $j$ be two agents with \rev{$i\ne j$ and $|A_j|\leq2$.} Since all favourite goods differ, every agent
+Let $i$ and $j$ be two agents with $i\ne j$ and $|A_j|\leq2$. Since all favourite goods differ, every agent
 receives their favourite good in the first round, so $v_i(A_i)\geq v_i(g)$ for every good $g$. If
 $|A_j|=1$, EFX holds trivially for this pair. If $|A_j|=2$, removing either good from $A_j$ leaves
 a single good $g$, and $v_i(g)\leq v_i(A_i)$.
@@ -73,9 +73,9 @@ For $m\leq2n$, Round Robin gives every agent at most two goods, so Proposition~\
 applies to every pair.
 \end{proof}
 
-\rev{A related argument appears in \textcite[Lemma~5]{alkassar2026}: for four agents
+A related argument appears in \textcite[Lemma~5]{alkassar2026}: for four agents
 with distinct favourites they construct an EFX allocation even with nine goods.
-Their construction need not follow the fixed Round Robin order.}
+Their construction need not follow the fixed Round Robin order.
 
 Our stored cells confirm the corollary: at every number of agents with $m\leq2n$, at every level
 of $\rho<1$ and at every level of dispersion $\theta$, each collision-free instance is EFX. The
@@ -84,7 +84,7 @@ distribution of values.
 
 Collision-free instances quickly become rare. Table~\ref{tab:collisionfree} shows the
 share of collision-free instances at $m=2n$, the largest number of goods the guarantee covers. It
-falls from \rev{$74.9\%$} for two agents without agreement ($\rho=0$) to \rev{$1.0\%$} for five agents at
+falls from $74.9\%$ for two agents without agreement ($\rho=0$) to $1.0\%$ for five agents at
 $\rho=0.75$.
 
 \begin{table}[H]
@@ -105,10 +105,10 @@ $\rho=0.75$.
 \end{table}
 
 Figure~\ref{fig:goods-break} shows what happens beyond $m=2n$ for four agents, restricted to
-collision-free instances. Up to $m=8$, the EFX rate is exactly \rev{$100\%$}, as the corollary states. As
-soon as one agent receives a third good, it drops to \rev{$83.0\%$} at $m=9$, and by
+collision-free instances. Up to $m=8$, the EFX rate is exactly $100\%$, as the corollary states. As
+soon as one agent receives a third good, it drops to $83.0\%$ at $m=9$, and by
 Proposition~\ref{prop:bundlesize}, every violation is then towards the agent with three goods. To
-the right of the break, the EFX rate recovers unevenly, to \rev{$94.1\%$} at $m=16$.
+the right of the break, the EFX rate recovers unevenly, to $94.1\%$ at $m=16$.
 
 \begin{figure}[H]
   \centering
@@ -127,7 +127,7 @@ per agent, from $21.2\%$ with two to $29.3\%$ with three (Figure~\ref{fig:goods}
 \subsection{Severity of Failures}\label{sec:goods-severity}
 
 Failures also become milder as every agent receives more goods
-(Figure~\ref{fig:goods-survival}). \rev{In the reference comparison, the survival curves shift upwards with more goods.} The median of
+(Figure~\ref{fig:goods-survival}). In the reference comparison, the survival curves shift upwards with more goods. The median of
 $\astar$ among the instances that are not EFX rises from $0.47$ with two goods per agent to $0.60$
 with three and $0.69$ with four, and the conditional $5\%$ quantile rises from $0.14$ to $0.23$
 and $0.30$.
@@ -144,6 +144,6 @@ and $0.30$.
 \end{figure}
 
 If every person receives at most two goods and all favourite goods differ, Round Robin delivers
-EFX for certain, and both conditions can be checked before picking starts. \rev{Outside this guarantee,
+EFX for certain, and both conditions can be checked before picking starts. Outside this guarantee,
 more goods per person usually help in the grid, but the trend reverses under full
-agreement with equal bundle sizes.}
+agreement with equal bundle sizes.

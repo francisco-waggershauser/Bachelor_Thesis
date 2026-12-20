@@ -6,7 +6,7 @@
 
 Agreement describes how similarly the agents rank the goods. Two children who are both rock fans
 agree strongly because both want the same records first, whereas one child who loves rock and
-another who prefers pop agree much less. \rev{We consider five levels of agreement}, $\rho=0$, $0.25$, $0.5$,
+another who prefers pop agree much less. We consider five levels of agreement, $\rho=0$, $0.25$, $0.5$,
 $0.75$ and $1$, and keep everything else at the reference cell: $n=4$ agents, $m=12$ goods and
 dispersion $\theta=1$.
 
@@ -14,7 +14,7 @@ dispersion $\theta=1$.
 
 Higher agreement lowers the EFX rate of Round Robin sharply (Figure~\ref{fig:agreement}). Without
 agreement, $74.1\%$ of the instances are EFX. The EFX rate falls to $51.5\%$ at $\rho=0.25$, to
-$29.3\%$ at $\rho=0.5$ and to $10.9\%$ at $\rho=0.75$. Under full agreement it is $0.03\%$, \rev{or $6$ out of $20{,}000$ instances.} The decline is steep from the start: each of the first two steps
+$29.3\%$ at $\rho=0.5$ and to $10.9\%$ at $\rho=0.75$. Under full agreement it is $0.03\%$, or $6$ out of $20{,}000$ instances. The decline is steep from the start: each of the first two steps
 costs about $22$ percentage points, and at $\rho=0.5$ the EFX rate is already less than half of
 its value without agreement. The direction of this decline is plausible, because under agreement
 the good that one agent picks tends to be the good that the next agent wanted as well. Later
@@ -25,7 +25,7 @@ earlier bundles attractive to them.
   \centering
   \includegraphics{fig41_agreement_rate.pdf}
   \caption{EFX rate of Round Robin against agreement $\rho$, for $n=4$ agents, $m=12$ goods and dispersion
-  $\theta=1$. Each point rests on $R=20{,}000$ instances. \rev{Rounded rates} appear in
+  $\theta=1$. Each point rests on $R=20{,}000$ instances. Rounded rates appear in
   Table~\ref{tab:full-spearman}. The line between the points is for
   illustration only.}
   \label{fig:agreement}
@@ -35,8 +35,8 @@ The decline is not a property of the reference cell alone. For each of the $42$ 
 each of the six levels of dispersion, we follow the EFX rate over the five levels of agreement. In
 $240$ of these $252$ courses, we measure an EFX rate that falls strictly at each of the four steps.
 The $12$ exceptions are exactly the
-courses with $q=0$ and $\theta=0.1$. \rev{In these courses, every simulated allocation is EFX at every
-level of agreement. This is the low-dispersion case discussed in Section~\ref{sec:divisibility-rate}.}
+courses with $q=0$ and $\theta=0.1$. In these courses, every simulated allocation is EFX at every
+level of agreement. This is the low-dispersion case discussed in Section~\ref{sec:divisibility-rate}.
 
 Under full agreement $\rho = 1$ without divisibility, Round Robin never achieves EFX
 (Proposition~\ref{prop:full-agreement}). The reference cell is divisible, so this result does not
@@ -49,7 +49,7 @@ divisible cells under full agreement, the EFX rate depends on dispersion
 Stronger agreement also deepens the failures that remain
 (Figure~\ref{fig:agreement-survival}). For every level of agreement, the figure shows the share of
 instances that achieve at least $\alpha$-EFX ($\astar\geq\alpha$). Each curve ends at $\alpha=1$
-in the EFX rate of Figure~\ref{fig:agreement}. \rev{The empirical curves are approximately ordered} over the whole range of
+in the EFX rate of Figure~\ref{fig:agreement}. The empirical curves are approximately ordered over the whole range of
 $\alpha$: a curve for more agreement never lies above a curve for less agreement by more than
 $0.01$ percentage points. For small $\alpha$ they lie close together, and from there on they fan
 out into the middle range of $\astar$. The curve for full agreement has a different shape from
@@ -68,9 +68,9 @@ the others: it falls steeply between $\alpha=0.3$ and $\alpha=0.7$ and is almost
 \end{figure}
 
 \reviewnote{Der Anteil unter 0,2 bezieht sich auf alle Ziehungen. Die beiden Quantile beziehen sich dagegen nur auf Fehlschläge.}%
-\rev{Among all instances, the share with $\astar<0.2$ rises from $0.3\%$ at $\rho=0$
+Among all instances, the share with $\astar<0.2$ rises from $0.3\%$ at $\rho=0$
 to $7.2\%$ at $\rho=1$. Among failures alone, the $5\%$ quantile falls from $0.32$
 to $0.27$, $0.23$, $0.21$ and $0.18$ as agreement increases. The corresponding
 medians are $0.74$, $0.68$, $0.60$, $0.54$ and $0.44$. Thus the change extends
 beyond the worst failures. Even the typical failure falls further short of EFX
-when the children agree more strongly, at the reference dispersion.}
+when the children agree more strongly, at the reference dispersion.

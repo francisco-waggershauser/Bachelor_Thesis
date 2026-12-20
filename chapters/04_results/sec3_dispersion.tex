@@ -20,18 +20,18 @@ comparison across levels is perfectly paired.
 \subsection{EFX Rate}\label{sec:dispersion-rate}
 
 \reviewnote{Die Prozentwerte genügen. Die 100 Prozent sind gemessen, nicht für diesen Parameter bewiesen.}%
-\rev{With twelve records, Round Robin achieves EFX less often as their values spread
+With twelve records, Round Robin achieves EFX less often as their values spread
 apart (Figure~\ref{fig:dispersion}, solid line). At $\theta=0.1$ all $20{,}000$
 allocations are EFX, consistent with the limit in Proposition~\ref{prop:theta-limit}.
 The rate falls to $95.9\%$ at $\theta=0.25$ and $57.4\%$ at $\theta=0.5$, then to
-$37.5\%$, $29.3\%$ and $23.0\%$ at $\theta=0.75$, $1$ and $1.5$, respectively.}
+$37.5\%$, $29.3\%$ and $23.0\%$ at $\theta=0.75$, $1$ and $1.5$, respectively.
 
 \begin{figure}[H]
   \centering
   \includegraphics{fig42_dispersion_rate.pdf}
   \caption{EFX rate of Round Robin against dispersion $\theta$, for $n=4$ agents and agreement $\rho=0.5$.
   Solid line: $m=12$ goods (reference cell, $q=0$). Dashed line: $m=13$ goods ($q=1$). Each
-  point rests on $R=20{,}000$ instances. \rev{Rounded rates} appear in
+  point rests on $R=20{,}000$ instances. Rounded rates appear in
   Table~\ref{tab:full-gini}. The lines between the points are for illustration only.}
   \label{fig:dispersion}
 \end{figure}
@@ -39,13 +39,13 @@ $37.5\%$, $29.3\%$ and $23.0\%$ at $\theta=0.75$, $1$ and $1.5$, respectively.}
 Because Section~\ref{sec:divisibility} showed that the role of divisibility depends on dispersion,
 Figure~\ref{fig:dispersion} also includes a cell with one additional good, $m=13$ ($q=1$, dashed
 line), where one agent receives four goods and the others three. The two lines differ sharply when
-the values are similar and \rev{come closer together as dispersion increases.} At $\theta=0.1$, the EFX rate is $100\%$
+the values are similar and come closer together as dispersion increases. At $\theta=0.1$, the EFX rate is $100\%$
 with $m=12$ but only $49.9\%$ with $m=13$. At $\theta=1$, the two cells reach $29.3\%$ and
 $29.8\%$, and at $\theta=1.5$ the cell with the additional good is even slightly ahead, $25.4\%$
 against $23.0\%$. Without divisibility, the EFX rate also declines with dispersion, but from a
-much lower starting point and much more gently. \rev{In this comparison, divisibility thus loses its initial advantage.}
+much lower starting point and much more gently. In this comparison, divisibility thus loses its initial advantage.
 
-In one corner of the design, however, \rev{dispersion does not affect the EFX rate.} When there is only one good
+In one corner of the design, however, dispersion does not affect the EFX rate. When there is only one good
 more than agents ($m=n+1$), whether Round Robin achieves EFX depends purely on the rankings.
 
 \begin{proposition}\label{prop:mn1}
@@ -63,7 +63,7 @@ outcome of every EFX comparison is the same for every $\theta>0$.
 In the stored cells, the EFX rate at $m=n+1$ is therefore identical instance by instance across
 all six levels of dispersion.
 
-\rev{How common is the decline seen with twelve and thirteen records?} Excluding the two cases in which the EFX rate
+How common is the decline seen with twelve and thirteen records? Excluding the two cases in which the EFX rate
 cannot vary with dispersion, namely $m=n+1$ (Proposition~\ref{prop:mn1}) and $\rho=1$ with $q>0$
 (Proposition~\ref{prop:full-agreement}), leaves $164$ courses over the six levels of $\theta$. In
 $144$ of them, the EFX rate falls at every step. The $20$ exceptions are minor. Three courses at $\rho=1$ and $q=0$
@@ -81,7 +81,7 @@ curves compare the same allocations under different spreads of values. The curve
 stays at $1$, since no instance fails. With growing dispersion, the curves move down and to the
 left at every level of $\alpha$. The median of $\astar$ among the instances that are not EFX falls
 from $0.96$ at $\theta=0.25$ to $0.85$, $0.73$, $0.60$ and $0.41$ at the four higher levels, and
-the conditional $5\%$ quantile falls from $0.84$ to $0.59$, $0.37$, $0.23$ and $0.08$. \rev{In this comparison, the share} of instances with $\astar<0.2$ is zero up to
+the conditional $5\%$ quantile falls from $0.84$ to $0.59$, $0.37$, $0.23$ and $0.08$. In this comparison, the share of instances with $\astar<0.2$ is zero up to
 $\theta=0.5$, $0.2\%$ at $\theta=0.75$, $2.4\%$ at $\theta=1$ and $16.3\%$ at $\theta=1.5$.
 
 \begin{figure}[H]
@@ -95,6 +95,6 @@ $\theta=0.5$, $0.2\%$ at $\theta=0.75$, $2.4\%$ at $\theta=1$ and $16.3\%$ at $\
   \label{fig:dispersion-survival}
 \end{figure}
 
-\rev{The children choose exactly the same records at every dispersion level. Yet the
+The children choose exactly the same records at every dispersion level. Yet the
 typical failure at $\theta=1.5$ falls much further short of EFX than at $\theta=0.25$.
-Rankings alone cannot tell us how large the shortfall is.}
+Rankings alone cannot tell us how large the shortfall is.
