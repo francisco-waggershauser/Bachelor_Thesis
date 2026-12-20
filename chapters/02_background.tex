@@ -27,7 +27,7 @@ We assume $m>n$ throughout. With at most as many goods as agents, Round Robin gi
 most one good, and EF1 and EFX, the fairness notions of Section~\ref{sec:notions}, then hold
 trivially.
 
-A \textit{mechanism} is a rule that determines an allocation for every instance. \rev{In a picking sequence, the agents choose goods one after another.}
+A \textit{mechanism} is a rule that determines an allocation for every instance. In a picking sequence, the agents choose goods one after another.
 
 \begin{definition}[{Picking sequence \parencite[p.~73]{bouveret2011}}]
 A \textit{picking sequence} is a sequence $(\sigma_1,\dots,\sigma_m)\in N^m$. In turn $k$, agent
@@ -146,11 +146,11 @@ of agents $i\neq j$, the binding good is again the one that $i$ values least, wh
   \aij \;=\; \frac{v_i(A_i)}{v_i(A_j)-\min\{v_i(g) : g\in A_j,\ v_i(g)>0\}}.
 \]
 \reviewnote{Ein einzelnes Gut hinterlässt nach der Entfernung ein leeres Bündel. Solche Paare brauchen keinen Quotienten.}%
-\rev{Only bundles with at least two goods can leave anything to envy after a removal.
+Only bundles with at least two goods can leave anything to envy after a removal.
 The most demanding of these comparisons determines the approximation factor for the entire allocation:
 \[
   \astar=\min\Big\{1,\ \min_{\substack{i\ne j\\ |A_j|\geq2}}\aij\Big\}.
-\]}
+\]
 By construction, $\astar=1$ if and only if $A$ is EFX. The ratio $\aij$ can exceed $1$, for instance
 when $i$ does not envy $j$, but $\astar$ is capped at $1$. In Example~\ref{ex:ef1notefx}, child~2 values their own bundle at $6$ and
 the bundle of child~1 without $g_3$ at $8$, so $\alpha_{21}=6/8=0.75$. Child~1 compares their
@@ -237,9 +237,9 @@ four or more agents \parencite[Open Problem~2]{amanatidis2023survey}, although e
 conjectured \parencite[p.~2]{branzei2025}. For several special cases, existence is proven, and
 Table~\ref{tab:existence} lists those that cover parts of our simulation.
 
-\begin{table}[ht]
+\begin{table}[H]
   \centering
-  \caption{\rev{Selected EFX existence results and the cells they cover. The last two entries are preprints.}}
+  \caption{\rev{Proven existence of EFX allocations and the instances of our simulation they cover. The last two entries are preprints.}}
   \label{tab:existence}
   \small
   \begin{tabular}{p{4.2cm}p{5.2cm}p{3.8cm}}
@@ -247,11 +247,11 @@ Table~\ref{tab:existence} lists those that cover parts of our simulation.
     Condition & Source & Instances covered \\
     \midrule
     Two agents & \textcite[Thm.~4.3]{plaut2020} & all with $n=2$ \\
-    Three agents, additive valuations & \textcite[Thm.~20]{chaudhury2024} & all with $n=3$ \\
+    Three agents & \textcite[Thm.~20]{chaudhury2024} & all with $n=3$ \\
     At most $n+3$ goods & \textcite[Thm.~3]{mahara2024general} & all with $m\leq n+3$ \\
     Identical valuations & \textcite[Thm.~4.2]{plaut2020}, for additive valuations also
       \textcite[Prop.~1]{branzei2025} & all in which all agents value the goods identically \\
-    \rev{Four agents, additive valuations} & \rev{\textcite[Thm.~1]{alkassar2026}} &
+    \rev{Four agents, at most 9 goods} & \rev{\textcite[Thm.~1]{alkassar2026}} &
       \rev{$n=4$, $m\leq9$} \\
     \rev{Four extra goods, additive valuations} & \rev{\textcite{bratby2026}} &
       \rev{$m=n+4$} \\
@@ -260,12 +260,7 @@ Table~\ref{tab:existence} lists those that cover parts of our simulation.
 \end{table}
 
 \reviewnote{Neue Preprints getrennt ausgewiesen. Die ursprüngliche Suchstichprobe bleibt unverändert und wird in Kapitel 3 definiert.}%
-\rev{For the four children, the number of records matters. The preprint by
-\textcite[Thm.~1]{alkassar2026} covers up to nine records, including eight and nine, which
-lie beyond the bound of $n+3$ goods. A separate preprint by \textcite{bratby2026} reports
-existence for exactly $n+4$ goods, including nine goods for five agents. Neither result
-settles the case of four children and twelve records with unrestricted additive values.
-There we can still check existence for a given family by finding a single EFX allocation.}
+\rev{In our simulation, existence is therefore open for four or five agents with at least ten goods, unless all agents value the goods identically. This open region contains the four children of the introduction when they divide twelve records and do not all share the same taste. Even there, we can check existence for a given family by finding a single EFX allocation.}
 
 For approximate EFX, allocations that are $0.618$-EFX are known to exist and can be computed
 efficiently \parencite[Thm.~4.4]{amanatidis2020multiple}, but such algorithms are not meant to be
