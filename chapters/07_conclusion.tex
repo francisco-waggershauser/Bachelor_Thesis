@@ -8,7 +8,7 @@ hand and always guarantees EF1, it is a natural procedure for everyday divisions
 theory offers no approximation guarantee for EFX and therefore cannot tell how well it performs in
 a typical situation. To answer the question in the average case, we simulated $20{,}000$ instances
 in each of $1{,}260$ cells covering two to five agents, up to four goods per agent, five levels of
-agreement and six levels of dispersion. \rev{We complement these measurements with proofs for special cases.}
+agreement and six levels of dispersion. We complement these measurements with proofs for special cases.
 
 Our results show that there is no single EFX rate for Round Robin. In our reference setting of four
 children dividing twelve records at moderate agreement ($\rho=0.5$) and clear value differences
@@ -16,11 +16,11 @@ children dividing twelve records at moderate agreement ($\rho=0.5$) and clear va
 half still reach at least $0.60$-EFX, and severe failures below $0.20$-EFX occur in only $2.4\%$ of
 all cases. Across the full design, the EFX rate spans the entire range from $0\%$ to $100\%$.
 \reviewnote{Die Forschungsfrage bleibt die Leistungsfähigkeit von Standard Round Robin. Die Empfehlung unterscheidet exaktes EFX von kleinen Abweichungen.}%
-\rev{Round Robin generally achieves EFX more often when rankings differ, more
+Round Robin generally achieves EFX more often when rankings differ, more
 goods are available per person or fewer people take part. With nearly equal values,
 dividing the goods evenly is particularly important for exact EFX. With a remainder,
 Round Robin can miss EFX for every positive dispersion and still approach it
-arbitrarily closely as dispersion vanishes. Table~\ref{tab:decision} separates
+arbitrarily closely as dispersion vanishes. \rev{Table~\ref{tab:decision} separates
 guarantees for individual divisions from patterns in the simulations.}
 
 \rev{Allowing people to choose rather than dealing the goods at random raises

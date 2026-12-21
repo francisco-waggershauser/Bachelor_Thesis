@@ -45,28 +45,27 @@ agreement. Every measured EFX rate, count and survival curve, however, could shi
 distribution, for example with heavier tails or with agents whose values differ in dispersion.
 
 \paragraph{Scope of the design.}
-\rev{Our simulations cover two to five agents with at most four goods per agent.
-The grid is not a sample of actual divisions. A count of cells therefore cannot
-tell us how often a family will face any one setting.} Moreover, the agreement parameter $\rho$
+Our simulations cover two to five agents with at most four goods per agent.
+The grid is not a sample of actual divisions. A count of cells therefore says nothing about how often families meet a given setting in practice. Moreover, the agreement parameter $\rho$
 describes the distribution from which instances are drawn, not the realised rank correlation of a
 single family, which can vary considerably when only twelve goods are shared
 (Section~\ref{sec:instances}). Because cells share their underlying draws
 (Section~\ref{sec:design}), the counts of courses across Chapters~\ref{ch:results}
 and~\ref{ch:random} summarise how consistent a pattern is within our design rather than
 providing independent statistical confirmations. Finally, our random benchmark fixes the bundle
-sizes to match Round Robin (Section~\ref{sec:random}). \rev{It isolates the role of choice at given bundle sizes. It does not model
+sizes to match Round Robin (Section~\ref{sec:random}). It isolates the role of choice at given bundle sizes. It does not model
 negotiation, trades or how a family would actually divide its records without
-a prescribed procedure.}
+a prescribed procedure.
 
 \reviewnote{Die Suche belegt die Existenz für die gezogenen Instanzen. Sie ersetzt weder einen allgemeinen Beweis noch einen unabhängigen Test des Auswertungscodes.}%
-{\reviewcolour
+
 \paragraph{Scope of the existence check.}
 For each simulated instance outside the established special cases, we found
 an allocation that passed the EFX check (Section~\ref{sec:design}). This allows
 us to distinguish a failure of Round Robin from a lack of feasible EFX allocations
 in our sample. The search uses the same evaluation rule as the simulation, so
 it is not an independent check of that rule. It also cannot settle existence
-for arbitrary additive valuations.}
+for arbitrary additive valuations.
 
 \paragraph{No strategic behaviour.}
 We assume throughout that agents pick sincerely, always taking the available good they value most.
@@ -90,17 +89,17 @@ such balanced picking sequences with respect to EFX would directly follow the av
 proposed by \textcite[Conclusion]{celine2026}.
 
 \paragraph{Theoretical explanations for measured patterns.}
-\rev{Proposition~\ref{prop:severity-limit} explains why failures become small as
+Proposition~\ref{prop:severity-limit} explains why failures become small as
 dispersion vanishes. It leaves a separate question: with a remainder and
 $\rho<1$, what fraction of allocations reach exact EFX in the limit? For
 example, with thirteen records the observed rate is $49.9\%$ at $\theta=0.1$.
-Convergence of $\astar$ to one does not determine that probability.}
+Convergence of $\astar$ to one does not determine that probability.
 
-\rev{Another question concerns the $20$ courses with full agreement, equal
+Another question concerns the $20$ courses with full agreement, equal
 bundle sizes and $\theta>0.1$. In contrast to the usual pattern, the observed
 rate falls as each agent receives more goods (Section~\ref{sec:goods-rate}).
 The comparison covers only two to four full rounds. It would be useful to
-explain the reversal and establish whether it persists with more rounds.}
+explain the reversal and establish whether it persists with more rounds.
 
 \paragraph{Strategic picking and EFX existence.}
 Extending the simulation to strategic picking would show whether strategic deviations make Round

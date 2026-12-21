@@ -45,11 +45,11 @@ $57.4\%$. Letting people choose according to their preferences is what creates t
 \section{Where Round Robin Fails Systematically}\label{sec:random-failure}
 
 \reviewnote{Für eine EFX-Verletzung genügt eine erfolglose Entfernung. Das erste Gut zu entfernen beseitigt den Neid dagegen nach der EF1-Garantie.}%
-\rev{Under full agreement with a remainder, Round Robin has zero probability
-of achieving EFX. Even after the least valuable good is removed from the first
-picker's bundle, the last picker still prefers it to their own
-(Proposition~\ref{prop:full-agreement}). Removing the first pick instead eliminates
-the envy, as required for EF1 (Proposition~\ref{prop:rrEF1}).} When everyone wants the
+The comparison reverses systematically in one situation: under full agreement
+when the number of goods is not divisible by the number of agents. There, Round
+Robin fails EFX with certainty (Proposition~\ref{prop:full-agreement}), because
+the agent who picks last in each round still envies the first picker after the
+least valuable good is removed from the first picker's bundle. When everyone wants the
 same goods and values are concentrated, finding an EFX allocation is difficult even by chance, so a
 random split rarely succeeds either. Still, it achieves a higher EFX rate than Round Robin in $169$
 of the $180$ cells with $\rho=1$ and $q>0$, and ties at $0\%$ in the remaining $11$. The gap is
@@ -64,7 +64,7 @@ level in $8$ and ahead in $29$. \rev{The disadvantage of the fixed order is thus
 
 \section[Reversing the Last Round]{\rev{Reversing the Last Round}}\label{sec:reversed}
 
-\rev{What if the children who picked last had first access to the remaining records?} In the variant \textit{last round reversed}, the
+What if the children who picked last had first access to the remaining records? In the variant \textit{last round reversed}, the
 agents pick in the order $1,\dots,n$ in every round except the last, in which the order reverses to
 $n,\dots,1$. When $q>0$, the extra goods therefore go to the agents who picked last so far. This
 follows the algorithm of \textcite[Sec.~5.1]{manurangsi2021}. For $q=0$, our variant also reverses
@@ -72,28 +72,28 @@ the last complete round, whereas theirs coincides with Round Robin. The variant 
 carry out by hand, and since every agent still picks at most once per round, it also guarantees EF1
 \parencite[Prop.~2.1]{celine2026}.
 
-\rev{Two guarantees apply with a remainder.} \textcite[Claim~5.3]{manurangsi2021} prove that
+Two guarantees apply with a remainder. \textcite[Claim~5.3]{manurangsi2021} prove that
 under this variant, an agent with $r$ goods never violates EFX towards an agent with $r+1$ goods,
 for every valuation. For $m=n+1$, the variant gives the extra good to the agent who picked last,
 and the resulting allocation is always EFX, as shown in the proof of
 \textcite[Thm.~5.1]{amanatidis2020multiple} and noted by \textcite[p.~8]{branzei2025}.
 
 \reviewnote{Aus den vorhandenen Zahlen folgt eine Untergrenze auch für vollständige Runden: 69 Gleichstände insgesamt, davon mindestens sechs mit Rest. Keine neuen Simulationswerte.}%
-\rev{Reversing the last round raises the observed EFX rate in $1{,}191$ of
+Reversing the last round raises the observed EFX rate in $1{,}191$ of
 $1{,}260$ cells and lowers it in none. Both procedures reach $100\%$ in $60$ cells
-and tie in another $9$.}
+and tie in another $9$.
 
-\rev{At $m=n+1$, the variant achieves EFX in all $120$ cells, as the guarantee
+At $m=n+1$, the variant achieves EFX in all $120$ cells, as the guarantee
 predicts. Under full agreement with a remainder, it achieves a positive rate in
-$174$ of $180$ cells, compared with zero throughout for standard Round Robin.}
+$174$ of $180$ cells, compared with zero throughout for standard Round Robin.
 
-\rev{The advantage extends to complete final rounds. Of the $69$ ties, at least
+The advantage extends to complete final rounds. Of the $69$ ties, at least
 six occur with a remainder: the six cells just described where both rates are zero.
 This leaves at most $63$ ties among the $360$ cells with equal bundle sizes
 ($12$ pairs of $n$ and $m$, each at $30$ combinations of $\rho$ and $\theta$).
 Reversal thus improves the observed rate in at least $297$ of those $360$ cells,
 even though it changes only the order of choice, not the number of goods
-each child receives.}
+each child receives.
 
 Figure~\ref{fig:random-full} shows, however, that reversing the last round is still no cure-all
 when everyone agrees. Its largest gains occur with few goods or similar values. For $n=4$ agents
