@@ -1,12 +1,15 @@
 \chapter{Benchmarks for Round Robin}\label{ch:random}
 %% FUNCTION: Isolate the contribution of choosing and of the fixed order.
 
-\reviewnote{Beide Vergleiche beantworten Fragen über Standard Round Robin. Die Variante bleibt ein Test der festen Reihenfolge, kein neues Optimierungsziel.}%
-\rev{In the reference cell, Round Robin achieves EFX in $29.3\%$ of instances.
-What does the family gain by choosing records rather than receiving them at random?
-And how much does it matter that the same child picks first in every round?
-We answer the first question by keeping bundle sizes fixed and removing choice.
-For the second, we keep the choices in all earlier rounds and reverse only the final order.}
+Chapter~\ref{ch:results} showed when Round Robin achieves EFX. This chapter puts these results into
+perspective by comparing Round Robin with two alternatives that can also be carried out by hand. The
+first is a random allocation, which serves as a baseline for dividing the goods without any
+procedure. Since it ignores the agents' preferences, the comparison shows how much the agents gain in
+fairness by choosing for themselves. The second alternative is motivated by the case of
+Proposition~\ref{prop:full-agreement}, in which Round Robin always fails to achieve EFX because the
+agents who pick first also receive the extra goods. This raises the question of whether a small
+change to the procedure is enough to help. Specifically, we ask whether reversing the last round
+corrects this disadvantage for the others.
 
 \section[Balanced Random Allocation]{Balanced Random Allocation}\label{sec:random}
 
@@ -49,12 +52,10 @@ The comparison reverses systematically in one situation: under full agreement
 when the number of goods is not divisible by the number of agents. There, Round
 Robin fails EFX with certainty (Proposition~\ref{prop:full-agreement}), because
 the agent who picks last in each round still envies the first picker after the
-least valuable good is removed from the first picker's bundle. When everyone wants the
-same goods and values are concentrated, finding an EFX allocation is difficult even by chance, so a
-random split rarely succeeds either. Still, it achieves a higher EFX rate than Round Robin in $169$
-of the $180$ cells with $\rho=1$ and $q>0$, and ties at $0\%$ in the remaining $11$. The gap is
-largest when there are few goods: with $n=4$ agents and $m=5$ goods at $\theta=1$, the random
-allocation reaches $9.8\%$, against $0\%$ for Round Robin.
+least valuable good is removed from the first picker's bundle. A random split usually fails as well. Still, it achieves a higher EFX rate than Round Robin in $169$
+of the $180$ cells with $\rho=1$ and $q>0$, and ties at $0\%$ in the remaining $11$. For four agents
+at $\theta=1$, the gap is largest with a single extra good. At $m=5$, the random allocation reaches
+$9.8\%$, against $0\%$ for Round Robin.
 
 \rev{The difficulty is that the first child receives both the most valuable
 record and an extra turn. An EFX allocation nevertheless exists for identical
@@ -99,9 +100,9 @@ Figure~\ref{fig:random-full} shows, however, that reversing the last round is st
 when everyone agrees. Its largest gains occur with few goods or similar values. For $n=4$ agents
 and $\theta=1$ under full agreement, the variant reaches EFX in $100\%$ of the instances at $m=5$,
 $68.8\%$ at $m=6$ and $32.3\%$ at $m=7$, but drops to at most $7.5\%$ from $m=8$ onwards, where all
-three mechanisms lie close to zero. At $\theta=0.5$, it holds up longer, reaching $96.0\%$ at
-$m=6$, $82.6\%$ at $m=7$ and $27.4\%$ at $m=13$, while Round Robin stays at $0\%$ for every $q>0$
-and the random allocation stays below $10\%$. Since an agent with $r$ goods can no longer violate
+three mechanisms lie close to zero. At $\theta=0.5$, it holds up longer, reaching $96.0\%$ at $m=6$, $82.6\%$ at $m=7$ and $27.4\%$ at
+$m=13$. For every $q>0$ at this level of dispersion, Round Robin stays at $0\%$ and the random
+allocation below $10\%$. Since an agent with $r$ goods can no longer violate
 EFX towards an agent with $r+1$ goods, the remaining failures in cells with $q>0$ must come from
 pairs with equal bundle sizes or from an agent with $r+1$ goods envying an agent with $r$ goods.
 

@@ -228,14 +228,18 @@ which stores the raw matrix of $\aij$ values for every cell so that every result
 directly.
 Proposition~\ref{prop:rrEF1} provides an implementation check: an agent never envies an agent who
 picks later, so $\aij>1$ whenever $i<j$ and agent $j$ holds more than one good. Across all $25.2$
-million stored Round Robin allocations, this condition holds for every such pair.
+million stored Round Robin allocations, this condition holds for every such pair. The simulation is written in Python and uses NumPy's default random number generator. We count an
+allocation as EFX if the computed value of $\astar$ is exactly $1$. Rounding errors could in
+principle push a value slightly below $1$. However, no computed value lies between $1-10^{-9}$ and
+$1$, so this is unlikely to affect the reported EFX rates.
 
 
 \paragraph{Existence check.}
 We checked all draws with $n\geq4$, $m\geq n+4$ and $\rho<1$, including cases
-covered by the preprints in Table~\ref{tab:existence}. Round Robin achieved EFX
-in $45.0\%$ of this sample. For every other draw we found an EFX allocation
-among the other simulated outcomes, by local search starting from Round Robin,
-or by solving an integer program. We accepted a candidate only if Step~4 returned
+covered by the preprints in Table~\ref{tab:existence}. We found an EFX allocation for each of these $10.08$ million draws. In $45.0\%$ of all draws, Round
+Robin itself returned one. In another $26.1\%$, a different mechanism did so on the same draw: random
+allocation, the reversed last round of Chapter~\ref{ch:random}, or one of two further picking
+sequences that we use only for this check. A local search starting from the Round Robin allocation
+covered another $28.0\%$, and an integer program the remaining $0.9\%$. We accepted a candidate only if Step~4 returned
 $\astar=1$. Together with the known results for the remaining cells, this establishes
 existence for all simulated instances, not for every possible draw.
