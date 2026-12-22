@@ -56,14 +56,15 @@ full agreement with divisibility, neither mechanism has a clear edge: Round Robi
 of $72$ cells, level in $8$ and ahead in $29$. The systematic failure of Round Robin is thus tied to
 the incomplete last round.
 
-\section[Reversing the Last Round]{\rev{Reversing the Last Round}}\label{sec:reversed}
+\section{Reversing the Last Round}\label{sec:reversed}
 
 What if the children who picked last had first access to the remaining records? In the variant \textit{last round reversed}, the
 agents pick in the order $1,\dots,n$ in every round except the last, in which the order reverses to
 $n,\dots,1$. When $q>0$, the extra goods therefore go to the agents who picked last so far. This
 follows the algorithm of \textcite[Sec.~5.1]{manurangsi2021}. For $q=0$, our variant also reverses
-the last complete round, whereas theirs coincides with Round Robin. The variant is just as easy to
-carry out by hand, and since every agent still picks at most once per round, it also guarantees EF1
+the last complete round, whereas theirs coincides with Round Robin. The variant can also be
+carried out by hand, although the agents have to count the goods first to know when the last round
+begins. Since every agent still picks at most once per round, it also guarantees EF1
 \parencite[Prop.~2.1]{celine2026}.
 
 Two guarantees apply with a remainder. \textcite[Claim~5.3]{manurangsi2021} prove that
@@ -72,22 +73,19 @@ for every valuation. For $m=n+1$, the variant gives the extra good to the agent 
 and the resulting allocation is always EFX, as shown in the proof of
 \textcite[Thm.~5.1]{amanatidis2020multiple} and noted by \textcite[p.~8]{branzei2025}.
 
-\reviewnote{Aus den vorhandenen Zahlen folgt eine Untergrenze auch für vollständige Runden: 69 Gleichstände insgesamt, davon mindestens sechs mit Rest. Keine neuen Simulationswerte.}%
-Reversing the last round raises the observed EFX rate in $1{,}191$ of
-$1{,}260$ cells and lowers it in none. Both procedures reach $100\%$ in $60$ cells
-and tie in another $9$.
-
-At $m=n+1$, the variant achieves EFX in all $120$ cells, as the guarantee
-predicts. Under full agreement with a remainder, it achieves a positive rate in
+With a remainder, the reversal makes a clear difference. For four agents and thirteen goods at
+$\rho=0.5$ and $\theta=0.1$, the EFX rate rises from $49.9\%$ to $100\%$. To see whether this holds
+more generally, we repeat the comparison from Section~\ref{sec:divisibility-rate}. It pairs each cell
+with a remainder with a cell that divides evenly but is otherwise the same, for example thirteen
+goods with twelve. Under standard Round Robin, the cell that divides evenly has the higher EFX rate
+in $467$ of $600$ pairs. With the last round reversed, it does so in only $39$. A remainder is thus
+hardly a disadvantage any more. At $m=n+1$, reversing the last round achieves EFX in all $120$ cells,
+as the guarantee predicts. Under full agreement with a remainder, it achieves a positive rate in
 $174$ of $180$ cells, compared with zero throughout for standard Round Robin.
 
-The advantage extends to complete final rounds. Of the $69$ ties, at least
-six occur with a remainder: the six cells just described where both rates are zero.
-This leaves at most $63$ ties among the $360$ cells with equal bundle sizes
-($12$ pairs of $n$ and $m$, each at $30$ combinations of $\rho$ and $\theta$).
-Reversal thus improves the observed rate in at least $297$ of those $360$ cells,
-even though it changes only the order of choice, not the number of goods
-each child receives.
+Without a remainder, the reversal changes much less, because nobody receives an extra good. In the
+reference cell, the EFX rate rises from $29.3\%$ to $34.2\%$. Below full agreement, the gain never
+exceeds $15.5$ percentage points. Under full agreement, it reaches up to $29.4$.
 
 Figure~\ref{fig:random-full} shows, however, that reversing the last round is still no cure-all
 when everyone agrees. Its largest gains occur with few goods or similar values. For $n=4$ agents
@@ -109,33 +107,11 @@ pairs with equal bundle sizes or from an agent with $r+1$ goods envying an agent
   \label{fig:random-full}
 \end{figure}
 
-\Needspace{17\baselineskip}
-\reviewnote{Konstruiertes Rechenbeispiel, kein zusätzlicher Simulationswert. Die Raten ordnen Verfahren auf Zellebene, nicht jede einzelne Familie.}%
-{\reviewcolour
-\begin{example}\label{ex:reversal-loss}
-A higher EFX rate need not mean a better outcome for every family. Consider
-three children and nine records, with values listed in order from $g_1$ to $g_9$:
-\[
-  \begin{aligned}
-    v_1&=(9,8,7,6,5,4,3,2,1),\\
-    v_2&=(9,8,6,7,5,3,2,4,1),\\
-    v_3&=(7,3,9,2,8,6,1,5,4).
-  \end{aligned}
-\]
-Under either rule the first two rounds allocate $g_1,\ldots,g_6$ in that order.
-Standard Round Robin then gives children $1$, $2$ and $3$ the records $g_7$, $g_8$
-and $g_9$, respectively. They value their own bundles at $18$, $17$ and $19$.
-For each child, even the two most valuable records together are worth at most $17$.
-The allocation is therefore EFX.
-
-In reverse order, child~3 takes $g_8$, child~2 takes $g_7$ and child~1 receives $g_9$.
-Child~2 now values their own bundle at $8+5+2=15$. After removing $g_9$ from
-child~1's bundle, child~2 still values the remaining records at $9+7=16$.
-The reversed order therefore fails EFX.
-\end{example}}
-
-\rev{If the aim is to maximise the chance of exact EFX in settings like those
-studied, the observed rates favour reversing the last round. Example~\ref{ex:reversal-loss}
-shows why this is a recommendation before the family picks, not a guarantee about
-its particular division. Nor does a higher EFX rate tell us how severe the remaining
-failures are.}
+Should a family then always reverse the last round? The reversal raises the EFX rate in $1{,}191$ of
+$1{,}260$ cells and lowers it in none. Agreeing on it before the picking begins therefore improves
+the chance of EFX in almost every setting we studied. It is not a guarantee, however. In the
+reference cell, $1{,}071$ of the $20{,}000$ instances are EFX only with the last round reversed, but
+$88$ are EFX only under standard Round Robin. If the goods divide evenly, success still depends
+mainly on how much the agents agree and how far the values lie apart. We therefore read the reversal
+as a correction of Round Robin for an incomplete last round. It does not replace the answer of
+Chapter~\ref{ch:results} to when taking turns works.
