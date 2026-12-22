@@ -18,9 +18,8 @@ The \textit{balanced random allocation} draws uniformly from all allocations tha
 Figure~\ref{fig:random-cells} compares both procedures in every cell. Below full agreement, choosing
 almost always beats chance. For $\rho\leq0.5$, Round Robin has the higher EFX rate in $743$ of $756$
 cells. In the other $13$, all with equal bundle sizes and $\theta=0.1$, both procedures reach
-$100\%$. The lead shrinks as agreement grows, from $59.8$ percentage points in the median cell at
-$\rho=0$ to $5.6$ at $\rho=0.75$, where random allocation is ahead in $37$ cells by at most $3.4$
-points.
+$100\%$. The lead of Round Robin shrinks as agreement grows, and at $\rho=0.75$ random allocation is
+already ahead in $37$ of $252$ cells.
 
 \begin{figure}[H]
   \centering
@@ -37,8 +36,7 @@ points.
 \end{figure}
 
 Under full agreement, the picture reverses. Random allocation is now ahead in $204$ of $252$ cells
-and Round Robin in only $29$. Both procedures often fail here, so the median lead in these $204$
-cells is only $3.1$ points, but with two agents it reaches up to $34.9$. A likely reason is that
+and Round Robin in only $29$, although most of the differences are small. A likely reason is that
 choosing pays off only if the agents want different goods. When all of them rank the goods
 identically, what remains of Round Robin is its fixed order, which always favours the first picker.
 
