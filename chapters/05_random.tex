@@ -15,41 +15,38 @@ corrects this disadvantage for the others.
 
 The \textit{balanced random allocation} draws uniformly from all allocations that give each agent the same number of goods as standard Round Robin. It models dividing the goods without any procedure. For twelve records, this amounts to shuffling them and dealing three to each child. With thirteen records, the first child still gets four. Fixing the bundle sizes favours the benchmark, since it rules out empty or very unequal bundles that would violate EFX for that reason alone. The benchmark ignores preferences and does not guarantee EF1, whereas Round Robin always does. We apply both procedures to the same instances (Section~\ref{sec:design}).
 
-\rev{Figure~\ref{fig:random-agreement} varies agreement for twelve records at
-$\theta=1$. With independent rankings, Round Robin achieves EFX in $74.1\%$ of
-instances, compared with $0.7\%$ for random allocation. At $\rho=0.5$ the rate
-for Round Robin is $29.3\%$, while the random rate is at most $0.5\%$ at every
-positive level of agreement studied. Only at full agreement does the order reverse:
-$0.03\%$ for Round Robin versus $0.19\%$ for random allocation. Among failures,
-the conditional $5\%$ quantile is around $0.10$ for random allocation at each level,
-compared with $0.18$ to $0.32$ for Round Robin.}
+Figure~\ref{fig:random-cells} compares both procedures in every cell. Below full agreement, choosing
+almost always beats chance. For $\rho\leq0.5$, Round Robin has the higher EFX rate in $743$ of $756$
+cells. In the other $13$, all with equal bundle sizes and $\theta=0.1$, both procedures reach
+$100\%$. The lead shrinks as agreement grows, from $59.8$ percentage points in the median cell at
+$\rho=0$ to $5.6$ at $\rho=0.75$, where random allocation is ahead in $37$ cells by at most $3.4$
+points.
 
 \begin{figure}[H]
   \centering
-  \includegraphics{fig5_random_agreement.pdf}
-  \caption{EFX rate of Round Robin and of the balanced random allocation against agreement $\rho$, for
-  $n=4$ agents, $m=12$ goods and dispersion $\theta=1$. Both mechanisms are applied to the same
-  $R=20{,}000$ instances per point. The lines between the points are for illustration only.}
-  \label{fig:random-agreement}
+  \includegraphics{fig5_random_cells.pdf}
+  \caption[Difference between the EFX rates of Round Robin and of the balanced random allocation, by
+  agreement $\rho$.]{Difference between the EFX rates of Round Robin and of the balanced random
+  allocation, by agreement $\rho$. Each point is one of the $1{,}260$ cells. Every level of $\rho$
+  contains $252$ cells, which cover all pairs $(n,m)$ and all levels of dispersion $\theta$. Above
+  zero, Round Robin has the higher EFX rate, and below zero the random allocation does. The rows at
+  the top count these cells. Both mechanisms are applied to the same $R=20{,}000$ instances per cell.
+  Only the height of a point carries information. Points with similar heights are placed side by side
+  so that they do not overlap, so a wider group means more cells with a similar difference.}
+  \label{fig:random-cells}
 \end{figure}
 
-The comparison across all cells confirms this advantage below strong agreement. Up to $\rho=0.5$,
-Round Robin matches or outperforms the balanced random allocation in all $756$ cells. At
-$\rho=0.75$, it still matches or outperforms the random allocation in $215$ of $252$ cells and
-falls behind in $37$, all of them with $q>0$ and at most four goods more than agents.
-
-As shown in Section~\ref{sec:divisibility}, equal bundle sizes and very similar values make every
-allocation EFX once dispersion is small enough (Proposition~\ref{prop:theta-limit}). \rev{The high success rate at low dispersion is therefore not specific to
-Round Robin. For four agents and twelve goods at $\rho=0.5$ and $\theta=0.1$, random
-allocation reaches $99.97\%$, almost matching Round Robin's $100\%$.} At $\theta=0.25$, the random allocation
-drops to $45.1\%$, while Round Robin stays at $95.9\%$. At $\theta=0.5$, the two reach $3.3\%$ and
-$57.4\%$. Letting people choose according to their preferences is what creates this lead.
+Under full agreement, the picture reverses. Random allocation is now ahead in $204$ of $252$ cells
+and Round Robin in only $29$. Both procedures often fail here, so the median lead in these $204$
+cells is only $3.1$ points, but with two agents it reaches up to $34.9$. A likely reason is that
+choosing pays off only if the agents want different goods. When all of them rank the goods
+identically, what remains of Round Robin is its fixed order, which always favours the first picker.
 
 \section{Where Round Robin Fails Systematically}\label{sec:random-failure}
 
 \reviewnote{Für eine EFX-Verletzung genügt eine erfolglose Entfernung. Das erste Gut zu entfernen beseitigt den Neid dagegen nach der EF1-Garantie.}%
-The comparison reverses systematically in one situation: under full agreement
-when the number of goods is not divisible by the number of agents. There, Round
+Under full agreement, the comparison reverses systematically when the number of goods is not
+divisible by the number of agents. There, Round
 Robin fails EFX with certainty (Proposition~\ref{prop:full-agreement}), because
 the agent who picks last in each round still envies the first picker after the
 least valuable good is removed from the first picker's bundle. A random split usually fails as well. Still, it achieves a higher EFX rate than Round Robin in $169$
