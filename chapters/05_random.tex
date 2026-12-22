@@ -15,8 +15,9 @@ corrects this disadvantage for the others.
 
 The \textit{balanced random allocation} draws uniformly from all allocations that give each agent the same number of goods as standard Round Robin. It models dividing the goods without any procedure. For twelve records, this amounts to shuffling them and dealing three to each child. With thirteen records, the first child still gets four. Fixing the bundle sizes favours the benchmark, since it rules out empty or very unequal bundles that would violate EFX for that reason alone. The benchmark ignores preferences and does not guarantee EF1, whereas Round Robin always does. We apply both procedures to the same instances (Section~\ref{sec:design}).
 
-Figure~\ref{fig:random-cells} compares both procedures in every cell. Below full agreement, choosing
-almost always beats chance. For $\rho\leq0.5$, Round Robin has the higher EFX rate in $743$ of $756$
+Figure~\ref{fig:random-cells} compares both procedures in every cell. A point above zero means that
+Round Robin has the higher EFX rate, and a point below zero that random allocation does. Below full
+agreement, choosing almost always beats chance. For $\rho\leq0.5$, Round Robin has the higher EFX rate in $743$ of $756$
 cells. In the other $13$, all with equal bundle sizes and $\theta=0.1$, both procedures reach
 $100\%$. The lead of Round Robin shrinks as agreement grows, and at $\rho=0.75$ random allocation is
 already ahead in $37$ of $252$ cells.
@@ -26,12 +27,9 @@ already ahead in $37$ of $252$ cells.
   \includegraphics{fig5_random_cells.pdf}
   \caption[Difference between the EFX rates of Round Robin and of the balanced random allocation, by
   agreement $\rho$.]{Difference between the EFX rates of Round Robin and of the balanced random
-  allocation, by agreement $\rho$. Each point is one of the $1{,}260$ cells. Every level of $\rho$
-  contains $252$ cells, which cover all pairs $(n,m)$ and all levels of dispersion $\theta$. Above
-  zero, Round Robin has the higher EFX rate, and below zero the random allocation does. The rows at
-  the top count these cells. Both mechanisms are applied to the same $R=20{,}000$ instances per cell.
-  Only the height of a point carries information. Points with similar heights are placed side by side
-  so that they do not overlap, so a wider group means more cells with a similar difference.}
+  allocation, by agreement $\rho$. Each point is one cell and rests on $R=20{,}000$ instances, with
+  $252$ cells per level of $\rho$. The horizontal spread has no meaning and only keeps the points
+  visible.}
   \label{fig:random-cells}
 \end{figure}
 
