@@ -33,35 +33,32 @@ can succeed where reversal fails.}
 
 \begin{table}[ht]
   \centering
-  \caption[Practical guide to Round Robin]{Practical guide to Round Robin. Each row describes one
-  factor with the others held fixed. The words \textbf{always} and \textbf{never} mark proven
-  results. All other statements rest on our simulation with two to five agents.}
+  \caption[Practical guide to Round Robin]{Practical guide to Round Robin. The upper part lists proven
+  results that do not depend on our simulation model. The lower part shows which conditions generally raise or lower the
+  EFX rate in our simulation, with the other factors held fixed.}
   \label{tab:decision}
   \small
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{@{}p{2.9cm}p{4.2cm}p{7.6cm}@{}}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}p{2.6cm}p{3.1cm}p{3.1cm}p{5.8cm}@{}}
     \toprule
-    Factor & Situation & Recommendation \\
+    \multicolumn{4}{@{}l}{\textit{When the outcome is certain}} \\
     \midrule
-    Divisibility & Goods divide evenly & Use Round Robin. \\
-      & A remainder is left & Use Round Robin, but reverse the last round. With exactly one good more
-      than agents, this \mbox{\textbf{always}} achieves EFX. \\
-    \addlinespace
-    Dispersion & Values are similar & Use Round Robin. If the goods divide evenly, it achieves EFX in
-      nearly all cases. \\
-      & Values differ greatly & Use Round Robin, but expect EFX less often. \\
-    \addlinespace
-    Agreement & Tastes differ & Use Round Robin. It achieves EFX far more often than a random
-      allocation. \\
-      & Tastes are largely the same & Do not rely on Round Robin for EFX. With identical values, no
-      ties and a remainder, it \mbox{\textbf{never}} achieves EFX. Reversing the last round then helps. \\
-    \addlinespace
-    Goods per agent & At most two & Ask for favourites first. If they all differ, Round Robin
-      \mbox{\textbf{always}} achieves EFX. \\
-      & More than two & Use Round Robin. EFX generally becomes more frequent with each full round,
-      unless everyone agrees. \\
-    \addlinespace
-    Number of agents & Many & Rely on Round Robin only if tastes differ. \\
+    \multicolumn{3}{@{}p{9.6cm}}{Different favourites and at most two goods per agent}
+      & Round Robin \textbf{always} achieves EFX. \\
+    \multicolumn{3}{@{}p{9.6cm}}{Exactly one good more than agents}
+      & With the last round reversed, Round Robin \textbf{always} achieves EFX. \\
+    \multicolumn{3}{@{}p{9.6cm}}{Identical values without ties, and a remainder is left}
+      & Round Robin \textbf{never} achieves EFX. \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{In all other cases}} \\
+    \midrule
+    Factor & Higher EFX rate & Lower EFX rate & Advice \\
+    \midrule
+    Divisibility & Goods divide evenly & A remainder is left & If a remainder is left, reverse the last round. \\
+    Dispersion & Similar values & Very different values & If values are similar, dividing evenly matters most. \\
+    Agreement & Different tastes & Similar tastes & If tastes are similar, do not rely on Round Robin for EFX. \\
+    Goods per agent & Many & Few & If there are at most two each, ask for favourites first. \\
+    Agents & Few & Many & If there are many, rely on Round Robin only if tastes differ. \\
     \bottomrule
   \end{tabular}
 \end{table}
