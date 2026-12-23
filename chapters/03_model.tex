@@ -214,12 +214,12 @@ and~\ref{tab:full-spearman}).
 
 \paragraph{Common random numbers.}
 \reviewnote{Paarung kann die Unsicherheit einer Differenz verringern. Sie beseitigt sie nicht. Die Formel verlangt keine neuen Messwerte.}%
-\rev{For fixed $n$ and $m$, instance $k$ uses the same underlying draws $\Wg$ and $\etaig$ across all
+For fixed $n$ and $m$, instance $k$ uses the same underlying draws $\Wg$ and $\etaig$ across all
 levels of agreement, all levels of dispersion and all mechanisms. These common random numbers
 usually make the estimated differences between conditions more precise, but they do not eliminate
-sampling uncertainty. Cells with different $n$ or $m$ share only some draws. Because cells share
-draws, they are not independent. Counts of courses therefore describe our grid and are not
-independent confirmations.}
+sampling uncertainty. Cells with different $n$ or $m$ also reuse some of the same random numbers.
+Because cells share draws, they are not independent. Counts of courses therefore describe our grid and are not
+independent confirmations.
 
 \paragraph{Implementation and verification.}
 An earlier run with $R=2{,}000$ instances served only to finalise the design.
