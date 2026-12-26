@@ -24,8 +24,7 @@ agent $i$.
 \end{definition}
 
 We assume $m>n$ throughout. With at most as many goods as agents, Round Robin gives every agent at
-most one good, and EF1 and EFX, the fairness notions of Section~\ref{sec:notions}, then hold
-trivially.
+most one good, and EF1 and EFX then hold trivially.
 
 A \textit{mechanism} is a rule that determines an allocation for every instance. In a picking sequence, the agents choose goods one after another.
 
@@ -45,8 +44,7 @@ incomplete. We write $i_t$ for the good that agent $i$ takes in round $t$, so th
 $A_i=\{i_1,\dots,i_{|A_i|}\}$.
 \end{definition}
 
-Two quantities describe how the goods are spread over the rounds, and the results in
-Chapter~\ref{ch:results} keep them apart. Following
+Two quantities describe how the goods are spread over the rounds. Following
 \textcite[Sec.~5]{manurangsi2021}, we write $r=\lfloor m/n\rfloor$ for the number of \textit{full
 rounds} and $q=m-nr$ for the \textit{remainder}, the number of goods in the last, incomplete round.
 If $q=0$, the number of goods is a multiple of the number of agents, and every agent receives $r$
@@ -89,7 +87,7 @@ The idea goes back to \textcite{lipton2004}, who bound the envy between two agen
 a single good. Removing the good that $i$ values most lowers $v_i(A_j)$ the most, so EF1 is
 equivalent to
 \[
-  v_i(A_i)\;\geq\; v_i(A_j)-\max_{g\in A_j} v_i(g).
+  v_i(A_i)\;\geq\; v_i(A_j)-\max\{v_i(g) : g\in A_j\}.
 \]
 Agent $i$ may still envy agent $j$, but the envy disappears once the good in $A_j$ that $i$ values
 most is removed. An EF1 allocation always exists: Round Robin returns one for every instance
@@ -170,7 +168,7 @@ Round Robin always returns an EF1 allocation \parencite[p.~12:7]{caragiannis2019
 round $t$, and that $r$ and $q$ denote the number of full rounds and the remainder.
 
 \begin{proposition}\label{prop:rrEF1}
-Let $A$ be the allocation that Round Robin returns, with any fixed rule for breaking ties. For all
+Let $A$ be the allocation that Round Robin returns. For all
 agents $i<j$,
 \[
   v_i(A_i)\;\geq\; v_i(A_j),
@@ -184,8 +182,7 @@ In particular, $A$ is EF1.
 
 \begin{proof}
 Whenever an agent picks, they take a good of highest value to them among the goods still
-available. Hence $v_i(i_t)\geq v_i(g)$ for every good $g$ that is taken after $i_t$, whatever rule
-breaks ties.
+available. Hence $v_i(i_t)\geq v_i(g)$ for every good $g$ that is taken after $i_t$.
 
 Let $i<j$. In each round in which $j$ picks, $i$ picks earlier in the same round. Thus $i$ receives
 at least as many goods as $j$, and $v_i(i_t)\geq v_i(j_t)$ for $t=1,\dots,|A_j|$. Summing over these
